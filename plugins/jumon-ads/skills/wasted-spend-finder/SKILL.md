@@ -1,0 +1,68 @@
+---
+name: wasted-spend-finder
+description: "Finds money that bought no result, across every connected ad platform. Use when the user asks 'where are we wasting spend', 'zero conversion spend', 'what should we cut', 'spend with no return', or 'find the waste'. For one platform's own check, use that platform's skill, such as google-search-term-miner, linkedin-icp-click-check, or meta-breakdown-explorer."
+metadata:
+  version: 1.0.0
+---
+
+# Wasted spend finder
+
+Rank the spend that came back with nothing, and draft a fix for each line. This is for an agency or in-house paid media manager. It looks across platforms. A platform skill goes deeper on one of them.
+
+Jumon's platforms and tools change over time. Discover what exists live. Never assume a tool name from memory.
+
+## Before starting
+
+1. Call `explore_platform` with no arguments. If no ad platform is connected, give the `connect_url` and stop. Skip a disconnected platform after giving its `connect_url`.
+2. Confirm the accounts. Default to the accounts the user can measure and say so.
+3. State the date window. If the user did not give one, say the range you will use. Do not silently default. Prefer a closed multi-day window so conversion lag is not the whole story. Name the lag you are allowing for.
+4. Ask at most two questions: which result counts as "something came back," and any brand or prospecting spend they do not consider waste. If they skip, use the account's primary conversions and label that as inferred.
+
+## What to pull
+
+On each connected platform, look for the most granular spend-and-conversions view the tools expose: search terms, placements, audiences, creatives, or campaigns, in that order of preference when several exist. For a book of accounts, start from a portfolio tool to see which accounts have spend, then drill into the granular tool only for accounts that matter.
+
+Load schemas with `explore_platform` and `tool_names`, then read through `execute_read_tool`. Respect `pending_account_ids`, `skipped`, and `mixed_currency`. Do not sum across currencies.
+
+If a platform only exposes campaign totals, say the waste list there is campaign-level and mark finer cuts **Not checked**. File one `report_platform_feedback` (`limitation`) after answering.
+
+## How to judge
+
+Scale the bar to each account. Rule of thumb: spend above about twice that account's average cost per conversion, with zero of the result you are counting, after the lag window you stated. Label the multiple as a rule of thumb. A line under that bar with zero conversions is a watch item, not waste.
+
+Brand and awareness spend is not waste just because it has no direct conversions. Hold it out when the user said so, or label it separately when you inferred the goal.
+
+A placement, query, or audience with zero conversions and serious spend outranks a campaign that is merely inefficient. Inefficient-but-converting spend is not this list. Point that at `budget-allocation-planner`.
+
+Do not call skipped or unmeasured accounts waste.
+
+## Output
+
+Lead with the total waste you are willing to defend, per currency, and the three to five lines that make it up.
+
+Then a table ranked by money: account, platform, what the spend bought (query, placement, audience, creative, or campaign), spend, conversions, draft fix.
+
+The draft fix names the entity, the current state, and the proposed change (negative, exclusion, pause, or "needs a longer window").
+
+## Draft, don't write
+
+This skill never calls `execute_write_tool` or `execute_write_batch`. Fixes are a draft. Tell the user they can ask Claude to apply them as a separate request. `budget-pacing-and-optimization` applies pause, budget, and bid changes. Query excludes go to `google-negative-keyword-builder` before they become negatives.
+
+## Running unattended
+
+When this runs as a Claude scheduled task, ask no questions. State the assumed window, lag, and accounts at the top. Keep the output to lines that clear the waste bar.
+
+## Common mistakes
+
+- Flagging every zero-conversion row, including tiny spend.
+- Ignoring conversion lag and cutting yesterday's clicks.
+- Summing waste across currencies.
+- Treating awareness spend as waste without saying you assumed a direct-response goal.
+- Pausing a converting campaign because one placement inside it is bad. Cut the placement.
+
+## Related skills
+
+- **google-search-term-miner** — sorts Search queries before you cut them.
+- **linkedin-icp-click-check** — off-ICP LinkedIn spend that still gets clicks.
+- **meta-breakdown-explorer** — which Meta segments the waste sits in.
+- **budget-pacing-and-optimization** — applies a pause or budget change.
