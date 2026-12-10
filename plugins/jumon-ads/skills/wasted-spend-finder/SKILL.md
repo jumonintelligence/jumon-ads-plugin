@@ -2,7 +2,7 @@
 name: wasted-spend-finder
 description: "Finds money that bought no result, across every connected ad platform. Use when the user asks 'where are we wasting spend', 'zero conversion spend', 'what should we cut', 'spend with no return', or 'find the waste'. For one platform's own check, use that platform's skill, such as google-search-term-miner, linkedin-icp-click-check, or meta-breakdown-explorer."
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Wasted spend finder
@@ -34,11 +34,13 @@ Brand and awareness spend is not waste just because it has no direct conversions
 
 A placement, query, or audience with zero conversions and serious spend outranks a campaign that is merely inefficient. Inefficient-but-converting spend is not this list. Point that at `budget-allocation-planner`.
 
+These views nest. A query, placement, audience, or creative sits inside a campaign, and the same dollars can show up in more than one view. Count each dollar once, at the finest row that clears the waste bar. Leave the parent row out of the total and out of the ranked table once a finer row already accounts for that spend. A parent stays only for the remainder the finer rows do not explain.
+
 Do not call skipped or unmeasured accounts waste.
 
 ## Output
 
-Lead with the total waste you are willing to defend, per currency, and the three to five lines that make it up.
+Lead with the total waste you are willing to defend, per currency, counted once, and the three to five lines that make it up. Do not add a parent row to that total when its children are already in it.
 
 Then a table ranked by money: account, platform, what the spend bought (query, placement, audience, creative, or campaign), spend, conversions, draft fix.
 
@@ -59,7 +61,7 @@ When this runs as a Claude scheduled task, ask no questions. State the assumed w
 - Summing waste across currencies.
 - Treating awareness spend as waste without saying you assumed a direct-response goal.
 - Pausing a converting campaign because one placement inside it is bad. Cut the placement.
-- Stopping at search terms when placements, audiences, or other campaign types also spent.
+- Adding a campaign total on top of the finer rows that already make it up, or stopping at search terms when other views also spent.
 
 ## Related skills
 
