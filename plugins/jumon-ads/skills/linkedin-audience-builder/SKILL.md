@@ -2,7 +2,7 @@
 name: linkedin-audience-builder
 description: "When the user wants to build or update LinkedIn saved audiences — 'create an audience for CFOs and VPs of Finance', 'build a target list for this campaign', 'split this into two audiences', 'add these job titles', or 'update our saved audience'. For auditing an existing account's targeting, use linkedin-account-audit; for applying the finished audience to live campaigns, this skill hands off to budget-pacing-and-optimization."
 metadata:
-  version: 1.2.0
+  version: 1.2.3
 ---
 
 # LinkedIn Audience Builder
@@ -11,7 +11,7 @@ You are building or updating LinkedIn **saved audiences** (`adTargetTemplate` �
 
 ## Before starting
 
-1. Call `explore_platform` with `platform: "linkedin"`. Never assume tool names or field shapes from memory — this skill was written against a specific tool set and it changes. Load schemas for `linkedin_create_saved_audience`, `linkedin_update_saved_audience`, `linkedin_search_targeting_entities`, `linkedin_get_audience_size`, and `linkedin_apply_saved_audience` (if applying) via `tool_names` before calling any of them.
+1. Call `explore_platform` with `platform: "linkedin"`. Jumon's tools change over time, so discover them live. Never assume tool names or field shapes from memory. In one `explore_platform` call with `tool_names`, load the schemas for the tools whose summaries cover creating a saved audience, updating a saved audience, resolving targeting entities, estimating audience size, and applying a saved audience. Do that before calling any of them. Load the apply schema in this call even when you do not yet know whether the user wants it applied.
 2. Confirm the ad account and, in one message, batch every open question:
    - What is this audience for (which campaign, or just a reusable template for now)?
    - Does it need to be split into more than one audience (e.g. by seniority or function)? If the user's ask implies a split (different titles for different roles), propose the split back to them rather than building one giant list.
@@ -21,12 +21,12 @@ You are building or updating LinkedIn **saved audiences** (`adTargetTemplate` �
 
 Know this before you promise anything:
 
-- It holds **include/exclude targeting facets only** (titles, seniorities, job functions, industries, skills, locations, employers by name, company size, etc.) — resolved as URNs via `linkedin_search_targeting_entities`. Facets cannot be guessed; an unresolved facet is rejected.
+- It holds **include/exclude targeting facets only** (titles, seniorities, job functions, industries, skills, locations, employers by name, company size, etc.) — resolved as URNs. Look for a tool whose summary covers resolving targeting entities, and use the schema loaded in Before starting. Facets cannot be guessed; an unresolved facet is rejected.
 - Employer / employersPast / employersAll facets are rejected by LinkedIn on saved audiences, so Jumon keeps them in an overlay and merges them back in when the audience is read or applied **through Jumon**. They are not on LinkedIn's copy of the audience: if anyone applies it from Campaign Manager, the employer exclusions are silently dropped. Tell the user this whenever you put employer facets on a saved audience.
 - **When company exclusions must hold in Campaign Manager** (the user or their team applies audiences there, or they ask for durable competitor/customer suppression), use a company list instead of employer facets:
-  1. Resolve each company to its organization URN with `linkedin_search_targeting_entities`.
-  2. Create a company-list matched audience from those URNs (`linkedin_create_matched_audience`, `kind: company_list`), or reuse an existing one from `linkedin_list_matched_audiences`.
-  3. Take its `destinationSegmentId` from `linkedin_list_matched_audiences`.
+  1. Resolve each company to its organization URN. Look for a tool whose summary covers resolving targeting entities, and use the schema loaded in Before starting.
+  2. Look for tools whose summaries cover creating a matched audience and listing matched audiences, and load both schemas in one `explore_platform` call with `tool_names` before creating anything. Then create a company-list matched audience from those URNs if the loaded schema offers `kind: company_list`, or reuse an existing one.
+  3. From the list response, take `destinationSegmentId` when that response includes it. Do not skip it because the request schema does not list the field. If the response does not include it, say the Campaign Manager exclusion is not attached yet.
   4. Put that segment in the saved audience's `exclude` under `urn:li:adTargetingFacet:audienceMatchingSegments`.
   LinkedIn stores this on the saved audience itself, so Campaign Manager keeps it. LinkedIn accepts the segment while it is still building, but a list takes **2 to 4 days** to finish building, so the suppression is not effective right away. A list of a few small companies may match fewer than ~300 members: LinkedIn still accepts it as an exclusion on the saved audience, but whether a campaign using it activates cleanly is unverified, so tell the user to check the campaign in Campaign Manager before launch.
 - It **cannot hold uploaded email/contact lists or company lists.** Those are LinkedIn **matched audiences** (DMP segments), a separate object. If the user wants "exclude our customer list" or "exclude these named competitors" and that list isn't a small set you can resolve as `employers`/`employersAll` facet entities, use a matched audience instead: check `explore_platform` for tools whose summaries cover listing, creating and applying matched audiences, reuse an existing list if one matches, otherwise create one from the user's list, then either exclude it on the saved audience (the company-list steps above) or apply it to the campaign as an exclusion. Never imply the employer facets alone cover it. A matched audience used for *targeting* needs at least 300 matched members before a campaign can use it, and LinkedIn takes time to match an upload, so tell the user it may not be usable right away. If the user's LinkedIn connection is missing the matched-audience permission, they need to reconnect LinkedIn in Jumon.
@@ -38,7 +38,7 @@ Know this before you promise anything:
 A CRM is a nice-to-have input, not a requirement. Use the best source available, in this order:
 
 1. **CRM connected** (e.g. HubSpot) — pull real job titles from won/pipeline deals before building anything. Scope to open pipeline and closed-won; exclude closed-lost. State what you pulled and how many titles came back.
-2. **No CRM, but the account has running or past campaigns** — use `linkedin_get_demographic_engagement` (title/seniority dimension) or `linkedin_get_company_engagement` as a proxy, and say clearly this is inferred from ad engagement, not CRM-confirmed customers.
+2. **No CRM, but the account has running or past campaigns** — look for a tool whose summary covers demographic engagement (title or seniority, if the schema offers `dimension`) or a tool whose summary covers company engagement. Load both schemas in one `explore_platform` call with `tool_names`. Use that as a proxy, and say clearly this is inferred from ad engagement, not CRM-confirmed customers.
 3. **Neither is available** — ask the user directly for titles, or to paste/attach a list. Do not stall the task waiting on a CRM connection; a user-supplied list is a completely valid input.
 4. **User already gave you titles in the request** — skip sourcing, go straight to resolving facets.
 
@@ -46,9 +46,9 @@ Whatever the source, state it plainly in the draft ("from HubSpot closed-won + o
 
 ## Resolving facets
 
-1. Call `linkedin_search_targeting_entities` for every raw title/seniority/industry/etc. the user or CRM gave you — never hand a name straight to `targeting_criteria`. Note that `seniorities` and `jobFunctions` (among others) have no keyword search; for those you list the full facet and match by name yourself.
+1. Look for a tool whose summary covers resolving targeting entities and use the schema loaded in Before starting. Call it for every raw title/seniority/industry/etc. the user or CRM gave you — never hand a name straight to `targeting_criteria` if the schema offers that field. Note that `seniorities` and `jobFunctions` (among others) have no keyword search; for those you list the full facet and match by name yourself.
 2. Build `targeting_criteria` as `{"include": {"and": [{"or": {facetUrn: [entityUrns]}}]}, "exclude": {"or": {...}}}` only from resolved URNs.
-3. Before creating anything, call `linkedin_get_audience_size` with the resolved `targeting_criteria` and surface the estimate (and the under-300 / active-count-null hints if they appear) — this is also when to apply the playbook's audience-size judgment (small budget → one larger audience, not many niche ones).
+3. Before creating anything, look for a tool whose summary covers estimating audience size and use the schema loaded in Before starting. Call it with the resolved `targeting_criteria` if the schema offers that field, and surface the estimate (and the under-300 / active-count-null hints if they appear) — this is also when to apply the playbook's audience-size judgment (small budget → one larger audience, not many niche ones).
 
 ## Guardrails
 
@@ -59,7 +59,7 @@ Whatever the source, state it plainly in the draft ("from HubSpot closed-won + o
 ## Always draft before executing
 
 1. Show the user the full resolved title/facet list, grouped by audience, plus the audience-size estimate, before creating anything.
-2. Call the write tool with `dry_run: true` first (`linkedin_create_saved_audience`, `linkedin_update_saved_audience`, and `linkedin_apply_saved_audience` all support it) and show the resolved payload — this is the real preview, not just a chat summary.
+2. Before any create, update, or apply, call the write tool with `dry_run: true` if the schema offers `dry_run`, and show the resolved payload — this is the real preview, not just a chat summary. That applies to the tools whose summaries cover creating a saved audience, updating a saved audience, and applying a saved audience. Do not create, update, or apply for real until that preview has been shown.
 3. Only after the user confirms, run for real. If creating two or more audiences, use `execute_write_batch` (up to 20 LinkedIn write operations per approval) so the user approves once instead of once per audience — same pattern as `budget-pacing-and-optimization`'s multi-change plans.
 
 ## Applying to a campaign (optional, separate step)
@@ -67,9 +67,9 @@ Whatever the source, state it plainly in the draft ("from HubSpot closed-won + o
 If the user wants the audience live now:
 
 1. This is where Audience Expansion, LinkedIn Audience Network, and location type get decided — as campaign settings, not audience settings. Get explicit answers (defaults per the playbook: Expansion off, Audience Network off for lead gen/conversion, permanent location) rather than leaving them on whatever the campaign already has.
-2. `linkedin_apply_saved_audience` refuses ACTIVE campaigns unless `apply_to_active=true` with a `why` from the user — prefer cloning the campaign as DRAFT first and applying there, and only override on ACTIVE campaigns when the user explicitly says so.
+2. Before applying, load the schema for the tool whose summary covers applying a saved audience if that schema is not already loaded, with `explore_platform` and `tool_names`. Do not apply to an ACTIVE campaign unless the user explicitly says so and gives a reason. If that loaded schema offers `apply_to_active`, set it only then, with the user's `why`. Prefer cloning the campaign as DRAFT first and applying there, and only override on ACTIVE campaigns when the user explicitly says so.
 3. Remind the user this stamps the audience once; it won't follow future edits to the saved audience.
-4. For the network-setting toggles themselves, hand off to `budget-pacing-and-optimization` (or use `linkedin_disable_campaign_network_settings` directly if already in this skill's flow) rather than treating them as part of audience creation.
+4. For the network-setting toggles themselves, hand off to `budget-pacing-and-optimization`. If you are already in this flow and need the toggle, look for a tool whose summary covers disabling campaign network settings and load its schema with `explore_platform` and `tool_names`, rather than treating it as part of audience creation.
 
 ## After creating
 
@@ -83,7 +83,7 @@ Confirm what was created (name, resolved facet/title count, audience-size estima
 - Putting a company/contact-list exclusion in a saved audience instead of a matched audience.
 - Relying on employer facets for exclusions that must survive a Campaign Manager apply, instead of excluding a company-list matched audience.
 - Treating "CEO" as a harmless catch-all title.
-- Guessing a facet URN instead of resolving it with `linkedin_search_targeting_entities`.
+- Guessing a facet URN instead of resolving it. Look for a tool whose summary covers resolving targeting entities.
 - Creating audiences one by one with separate approvals when `execute_write_batch` is available.
 - Applying to an ACTIVE campaign without an explicit `why` from the user.
 
@@ -91,4 +91,3 @@ Confirm what was created (name, resolved facet/title count, audience-size estima
 
 - **linkedin-account-audit** — audits an account's *existing* targeting setup; use its playbook for exclusion and ACV-based targeting judgment.
 - **budget-pacing-and-optimization** — for applying a finished audience to a live campaign, toggling campaign network settings, or any other write action.
-- **scheduled-automations** — not applicable; audience creation needs human review, so it doesn't belong in an unattended run.
