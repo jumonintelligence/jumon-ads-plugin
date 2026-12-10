@@ -2,7 +2,7 @@
 name: client-report-writer
 description: "Turns a month of ad changes and results into a client-ready report. Use when the user asks 'write the monthly client report', 'what do I tell the client', 'report on what we changed', 'performance versus last month for the client', or 'client update on the ads'. For a working performance review that is not client-ready prose, use ad-performance-review."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Client report writer
@@ -24,7 +24,7 @@ For each platform in the report, look for a tool whose summary covers change his
 
 Pass the same calendar dates to every platform. Do not shift dates to fake one timezone.
 
-Platform change history may be missing, and Jumon's own change log only holds changes made through Jumon. When that is the case, build **what we changed** from visible evidence: campaigns that started, ended, or paused in the period, and budget changes visible in the reports. Mark that list as inferred, and ask the user to add anything else. After answering, file one `report_platform_feedback` (`limitation`) for the missing history. Still write the results.
+When platform change history is missing, remember that Jumon's own change log only holds changes made through Jumon. Build **what we changed** from visible evidence: campaigns that started, ended, or paused in the period, and budget changes visible in the reports. Mark that list as inferred, and ask the user to add anything else. After answering, file one `report_platform_feedback` (`limitation`) for the missing history. Still write the results.
 
 ## How to judge
 

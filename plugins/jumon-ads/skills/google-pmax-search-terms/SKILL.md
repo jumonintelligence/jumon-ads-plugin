@@ -2,7 +2,7 @@
 name: google-pmax-search-terms
 description: "Shows what Performance Max is actually matching in search, including brand and junk themes. Use when the user asks 'what is PMax bidding on', 'Performance Max search terms', 'is PMax stealing brand', 'PMax search categories', or 'Performance Max versus our Search campaigns'. For query-level keep or exclude on Search campaigns, use google-search-term-miner."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Google Performance Max search terms

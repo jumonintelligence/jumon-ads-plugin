@@ -2,7 +2,7 @@
 name: google-search-term-miner
 description: "Sorts every Google Ads search query into keep, review, or exclude. Use when the user asks 'which search terms should I keep', 'mine my search terms', 'what queries are we paying for', 'search term report', or 'which queries should become keywords'. For building the safe negative list from those excludes, use google-negative-keyword-builder."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Google search term miner

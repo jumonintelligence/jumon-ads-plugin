@@ -1,5 +1,5 @@
 {
   "name": "jumon-ads",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Connects Claude to LinkedIn, Google Ads, Meta, Microsoft Advertising, Reddit and GA4 through Jumon, plus 30 paid ads skills: audits, search terms and negatives, creative fatigue, budget pacing, client reports and more."
 }

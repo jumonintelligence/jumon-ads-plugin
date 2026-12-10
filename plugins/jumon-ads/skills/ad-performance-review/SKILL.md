@@ -2,7 +2,7 @@
 name: ad-performance-review
 description: "When the user wants to know how their ad campaigns or accounts are performing, on one platform or across platforms — asks things like 'how are my campaigns doing', 'how did our LinkedIn campaigns do in November', 'give me a performance review', 'how's my ad spend', 'how are we pacing this month', 'why did CPA, CTR, or spend change', or wants a cross-platform summary across their connected ad platforms (e.g. LinkedIn, Google Ads, Meta, Microsoft Advertising). Also use for 'spend report', 'ROAS check', or 'campaign health check'. For pausing, resuming, or adjusting budgets/bids based on the review, use budget-pacing-and-optimization after this skill's diagnosis."
 metadata:
-  version: 1.9.2
+  version: 1.10.0
 ---
 
 # Ad Performance Review

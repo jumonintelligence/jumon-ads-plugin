@@ -2,7 +2,7 @@
 name: budget-allocation-planner
 description: "Plans where the next ad dollar should move across campaigns and platforms. Use when the user asks 'where should we put more budget', 'reallocate spend', 'shift budget from Meta to Google', 'what should we scale', or 'plan next month's budget'. To apply the budget changes, use budget-pacing-and-optimization."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Budget allocation planner

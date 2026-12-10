@@ -2,7 +2,7 @@
 name: meta-breakdown-explorer
 description: "Finds which Meta age, gender, placement, platform, device, or region segments to scale or cut. Use when the user asks 'Meta breakdowns', 'which placements work', 'age and gender performance', 'Instagram versus Facebook results', 'results by region on Meta', or 'where do Meta results come from'. For tired ads rather than segments, use meta-creative-fatigue."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Meta breakdown explorer

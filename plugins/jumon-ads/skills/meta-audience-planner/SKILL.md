@@ -2,7 +2,7 @@
 name: meta-audience-planner
 description: "Drafts Meta custom, lookalike, and interest audiences with size estimates. Use when the user asks 'plan Meta audiences', 'what lookalike should we build', 'interest targeting ideas', 'custom audience from purchasers', 'audience size for this targeting', or 'draft a Meta audience'. For where current results already come from, use meta-breakdown-explorer."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Meta audience planner

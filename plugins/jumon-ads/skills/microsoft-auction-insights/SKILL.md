@@ -2,7 +2,7 @@
 name: microsoft-auction-insights
 description: "Shows who you compete with in Microsoft Advertising auctions and what changed. Use when the user asks 'Microsoft auction insights', 'who is beating us on Bing', 'impression share dropped in Microsoft', 'competitor overlap on Microsoft', or 'top of page rate versus competitors'. For whether to accept Microsoft's bid and budget suggestions, use microsoft-recommendations-triage."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Microsoft auction insights

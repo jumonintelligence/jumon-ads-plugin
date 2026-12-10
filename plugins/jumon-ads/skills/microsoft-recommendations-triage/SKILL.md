@@ -2,7 +2,7 @@
 name: microsoft-recommendations-triage
 description: "Grades Microsoft Advertising recommendations as accept, test, or ignore. Use when the user asks 'which Microsoft recommendations should I accept', 'Bing recommendations', 'are these bid opportunities worth it', 'Microsoft wants me to raise the budget', or 'triage Microsoft suggestions'. For who you are losing auctions to, use microsoft-auction-insights."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Microsoft recommendations triage

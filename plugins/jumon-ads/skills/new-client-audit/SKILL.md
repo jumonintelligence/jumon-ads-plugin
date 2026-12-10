@@ -2,7 +2,7 @@
 name: new-client-audit
 description: "Runs a first-week audit across a new client's connected ad accounts and merges it into one plan. Use when the user asks 'audit this new client', 'first week on the account', 'what is wrong with this new account', 'onboarding audit', or 'where do we start with this client'. For a single LinkedIn account, use linkedin-account-audit."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # New client audit
@@ -49,11 +49,9 @@ Do not sum mixed currencies. Do not hide timezone differences if you compare pla
 
 ## Output
 
-When every account has no spend, skip the ranked list. The output is a setup checklist covering tracking, conversions, and structure. Say there was no delivery in one line, and list what you checked.
+When every account has no spend, do not write a ranked top 10. The output is a setup checklist covering tracking, conversions, and structure. Say there was no delivery in one line, and list what you checked.
 
-Lead with the top fixes in a few sentences, and the spend sitting on the worst ones.
-
-Then **top 10 fixes**, ranked: fix, platform and account, impact, effort, and whether it is a draft change or a client task.
+When there is delivery, lead with the top fixes in a few sentences, and the spend sitting on the worst ones. Then **top 10 fixes**, ranked: fix, platform and account, impact, effort, and whether it is a draft change or a client task.
 
 Then a short appendix per platform: what you checked, what you did not, and findings that did not make the top 10.
 

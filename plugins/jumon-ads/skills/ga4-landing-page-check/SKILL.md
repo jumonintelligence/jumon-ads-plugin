@@ -2,7 +2,7 @@
 name: ga4-landing-page-check
 description: "Compares ad clicks with GA4 sessions, engagement, and key events by landing page. Use when the user asks 'clicks versus sessions', 'which landing pages waste ad clicks', 'GA4 landing page check', 'engagement rate on paid pages', or 'why do clicks not show up in GA4'. For platform-reported conversions versus GA4 key events, use ga4-conversion-reconciliation."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # GA4 landing page check

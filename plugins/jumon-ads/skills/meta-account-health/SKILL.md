@@ -2,7 +2,7 @@
 name: meta-account-health
 description: "Checks Meta ad delivery, opportunity score, and Pixel or Conversions API quality. Use when the user asks 'Meta account health', 'why are my Meta ads not delivering', 'disapproved ads', 'Pixel quality', 'Conversions API dataset quality', or 'Meta opportunity score'. For tired Meta ads rather than account health, use meta-creative-fatigue."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Meta account health

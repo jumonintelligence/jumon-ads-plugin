@@ -2,7 +2,7 @@
 name: google-campaign-plan
 description: "Turns a product or landing page into a full Google Search campaign plan. Use when the user asks 'plan a search campaign', 'build a campaign from this landing page', 'keyword and ad group structure', 'how should I launch this on Google', or 'draft a new search campaign'. For writing the RSA copy once the structure exists, use google-rsa-writer."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Google campaign plan

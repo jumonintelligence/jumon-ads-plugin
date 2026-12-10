@@ -2,7 +2,7 @@
 name: microsoft-negatives-sync
 description: "Finds Google Ads negatives that are missing in Microsoft Advertising and drafts the adds. Use when the user asks 'sync negatives to Microsoft', 'Google negatives missing in Bing', 'Microsoft negative keywords', 'copy our negatives to Microsoft', or 'which excludes did not make it to Microsoft'. For building or cleaning the Google list itself, use google-negative-keyword-builder."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Microsoft negatives sync

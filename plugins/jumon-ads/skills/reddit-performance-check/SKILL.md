@@ -2,7 +2,7 @@
 name: reddit-performance-check
 description: "Reviews Reddit Ads performance by campaign and ad group, including bids against suggestions. Use when the user asks 'how are my Reddit ads doing', 'Reddit campaign check', 'Reddit bids versus suggested', 'which Reddit campaigns should change', or 'Reddit budget check'. For a cross-platform performance review, use ad-performance-review."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Reddit performance check

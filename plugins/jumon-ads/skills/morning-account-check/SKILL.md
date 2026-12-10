@@ -2,7 +2,7 @@
 name: morning-account-check
 description: "Finds what broke since yesterday across every connected ad account. Use when the user asks 'what needs me this morning', 'what broke overnight', 'daily account check', 'any disapprovals today', or 'which accounts stopped spending'. For a performance and pacing review of a longer period, or for why CPA, CTR, or spend changed, use ad-performance-review."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Morning account check

@@ -2,7 +2,7 @@
 name: linkedin-bid-and-pacing-check
 description: "Checks whether LinkedIn bids and budgets are set to deliver. Use when the user asks 'are my LinkedIn bids too low', 'why is this campaign not spending', 'LinkedIn pacing check', 'suggested bid versus my bid', or 'which campaigns need a budget change'. For a full performance review of a period, use ad-performance-review. To apply bid or budget changes, use budget-pacing-and-optimization."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # LinkedIn bid and pacing check

@@ -2,7 +2,7 @@
 name: google-conversion-setup-check
 description: "Checks whether Google Ads is optimizing toward the right conversion actions. Use when the user asks 'are my conversions set up right', 'too many primary conversions', 'which conversion should be primary', 'Google Ads is optimizing for the wrong thing', or 'check conversion actions'. For whether tCPA or tROAS targets are realistic, use google-bid-target-audit."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Google conversion setup check

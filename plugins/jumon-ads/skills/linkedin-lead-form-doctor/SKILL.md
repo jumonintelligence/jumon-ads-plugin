@@ -2,7 +2,7 @@
 name: linkedin-lead-form-doctor
 description: "Diagnoses why LinkedIn lead forms underperform and drafts a tighter form. Use when the user asks 'why is my lead form weak', 'form opens but no submits', 'junk LinkedIn leads', 'review my lead gen form', or 'missing hidden fields on the form'. For a full account setup audit, use linkedin-account-audit."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # LinkedIn lead form doctor

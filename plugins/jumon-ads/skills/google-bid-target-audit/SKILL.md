@@ -2,7 +2,7 @@
 name: google-bid-target-audit
 description: "Checks whether Google Ads tCPA and tROAS targets match what the account actually does. Use when the user asks 'is my target CPA realistic', 'tROAS is too high', 'why is smart bidding not spending', 'audit my bid targets', or 'campaigns stuck in learning'. For whether the conversion action itself is the right one, use google-conversion-setup-check."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Google bid target audit

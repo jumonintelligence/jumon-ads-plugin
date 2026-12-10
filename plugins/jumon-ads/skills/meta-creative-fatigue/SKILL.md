@@ -2,7 +2,7 @@
 name: meta-creative-fatigue
 description: "Finds tired Meta ads from frequency, CTR, CPM, and CPA, and drafts a refresh. Use when the user asks 'which Meta ads are fatigued', 'Meta creative fatigue', 'frequency is high on Facebook', 'CPM is rising on this ad', or 'which Meta ads should we refresh'. This is the Meta check. For LinkedIn ads, use linkedin-creative-fatigue."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Meta creative fatigue

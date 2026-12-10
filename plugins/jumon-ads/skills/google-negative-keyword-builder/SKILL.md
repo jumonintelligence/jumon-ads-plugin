@@ -2,7 +2,7 @@
 name: google-negative-keyword-builder
 description: "Builds a safe Google Ads negative keyword list that will not block converting traffic. Use when the user asks 'build my negative keywords', 'what should I exclude in Google Ads', 'shared negative list', 'these queries are wasting money', or 'check my negatives for conflicts'. For sorting queries into keep, review, or exclude first, use google-search-term-miner."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Google negative keyword builder

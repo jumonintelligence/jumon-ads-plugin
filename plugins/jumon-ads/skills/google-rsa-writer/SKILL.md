@@ -2,7 +2,7 @@
 name: google-rsa-writer
 description: "Drafts Google responsive search ad headlines and descriptions from what already works. Use when the user asks 'write RSA copy', 'new headlines for this ad group', 'refresh our search ads', 'ad copy from the landing page', or 'we need more RSA assets'. For the campaign and keyword structure before any ads exist, use google-campaign-plan."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Google RSA writer

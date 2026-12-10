@@ -2,7 +2,7 @@
 name: linkedin-creative-fatigue
 description: "Finds tired LinkedIn ads and drafts what to pause or refresh. Use when the user asks 'which LinkedIn ads are fatigued', 'creative fatigue on LinkedIn', 'CTR is falling on our ads', 'frequency is too high on LinkedIn', or 'which creatives should we refresh'. This is the LinkedIn check. For Meta ads, use meta-creative-fatigue."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # LinkedIn creative fatigue

@@ -2,7 +2,7 @@
 name: linkedin-audience-builder
 description: "When the user wants to build or update LinkedIn saved audiences — 'create an audience for CFOs and VPs of Finance', 'build a target list for this campaign', 'split this into two audiences', 'add these job titles', or 'update our saved audience'. For auditing an existing account's targeting, use linkedin-account-audit; for applying the finished audience to live campaigns, this skill hands off to budget-pacing-and-optimization."
 metadata:
-  version: 1.2.3
+  version: 1.3.0
 ---
 
 # LinkedIn Audience Builder

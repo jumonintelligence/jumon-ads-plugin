@@ -2,7 +2,7 @@
 name: linkedin-icp-click-check
 description: "Checks who is actually clicking LinkedIn ads against the stated ICP. Use when the user asks 'are we reaching the right people', 'who is clicking our LinkedIn ads', 'ICP check', 'job title report', or 'is spend going to the wrong seniority'. For a ranked list of companies to hand to sales, use linkedin-abm-company-list."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # LinkedIn ICP click check

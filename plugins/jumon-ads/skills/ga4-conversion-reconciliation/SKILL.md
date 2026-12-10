@@ -2,7 +2,7 @@
 name: ga4-conversion-reconciliation
 description: "Compares platform-reported conversions with GA4 key events by source, medium, and campaign. Use when the user asks 'GA4 versus Google Ads conversions', 'why do platform conversions not match GA4', 'reconcile key events', 'paid conversions versus analytics', or 'which campaigns are missing in GA4'. For clicks versus sessions on landing pages, use ga4-landing-page-check."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # GA4 conversion reconciliation
