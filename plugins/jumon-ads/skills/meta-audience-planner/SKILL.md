@@ -32,7 +32,7 @@ A useful draft names the source, the window (for site or engagement audiences), 
 
 Lookalikes: start from the seed that best matches a paying customer, not from the largest pixel. Rule of thumb, labelled as such: a smaller lookalike percent is tighter and a larger one is reach. Recommend one tightness for a test, not every percent. If the seed is thin, say the lookalike will be weak instead of dressing it up.
 
-Interests: use suggestions the tool returns. Drop interests that do not match the offer. Overlapping interests that all mean the same person are one audience, not five.
+Interests: use suggestions the tool returns. Drop interests that do not match the offer. Overlapping interests that all mean the same person are one audience, not five. Combining interests in one group widens the audience (OR). Separate groups narrow it (AND). When a size estimate is outside a useful range, size that draft both ways and show both.
 
 Do not stack so many narrow interests that the size collapses. If the estimate comes back too small to spend, say so and widen one thing.
 
