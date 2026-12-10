@@ -1,5 +1,9 @@
 # Jumon Ads Plugin
 
+[![Glama MCP score](https://glama.ai/mcp/connectors/com.jumonintelligence/ads/badges/score.svg)](https://glama.ai/mcp/connectors/com.jumonintelligence/ads) [![mcptry](https://mcptry.com/badge/com.jumonintelligence/ads)](https://mcptry.com/servers/com.jumonintelligence/ads)
+
+Listed on: [Claude directory](https://claude.ai/directory/jumon-intelligence) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=com.jumonintelligence/ads) · [mcpservers.org](https://mcpservers.org/servers/jumonintelligence-com)
+
 Connect Claude and Cowork directly to your ad accounts — LinkedIn, Google Ads, Meta, Microsoft Advertising, and Reddit — through [Jumon Intelligence](https://jumonintelligence.com), the ad platform access layer for AI agents.
 
 This repository is a **Claude plugin marketplace**. It bundles:
@@ -26,6 +30,16 @@ No terminal required — this works entirely from the Claude or Cowork web/deskt
 
 Before installing, connect your ad accounts at [jumonintelligence.com](https://jumonintelligence.com) so Claude has something to read and act on.
 
+## Use Jumon in other AI clients
+
+This repository is the Claude plugin. The remote MCP server is `https://mcp.jumonintelligence.com/mcp` (streamable HTTP). Sign in with your Jumon account when the client asks. A person approves every write. Meta Ads is read-only for now.
+
+- **Claude** — Add Jumon from the [Claude directory](https://claude.ai/directory/jumon-intelligence) and sign in. Walkthrough: [Connect Claude to Google Ads](https://jumonintelligence.com/guides/connect-claude-to-google-ads?utm_source=github&utm_medium=readme).
+- **ChatGPT** — On a paid plan, turn on Developer mode, add an app with the server URL, and choose OAuth. Walkthrough: [Connect ChatGPT to Google Ads](https://jumonintelligence.com/guides/connect-chatgpt-to-google-ads?utm_source=github&utm_medium=readme).
+- **Cursor, Grok, Gemini, Copilot, and Perplexity** — Add a custom connector with the server URL and sign in with Jumon. Setup: [Jumon MCP](https://jumonintelligence.com/mcp?utm_source=github&utm_medium=readme).
+
+Jumon chat uses the same accounts.
+
 ## What's included
 
 | Component | Purpose |
@@ -51,11 +65,11 @@ Skills reference each other: `ad-performance-review` diagnoses, `budget-pacing-a
 
 ## Supported platforms
 
-Jumon connects to LinkedIn Ads, Google Ads, Meta, Microsoft Advertising, and Reddit Ads today, with new platforms added over time. Rather than a static table here (which would go stale the moment capability changes), just ask Claude — after installing, "which ad platforms can you connect to?" or "what can you do on \[platform\]?" gets you the live, current answer straight from Jumon.
+Jumon connects to LinkedIn Ads, Google Ads, Meta, Microsoft Advertising, and Reddit Ads today, with new platforms added over time. Meta Ads is read-only for now. On LinkedIn, Google Ads, Microsoft Advertising, and Reddit, writes wait for your approval. Rather than a static table here (which would go stale the moment capability changes), just ask Claude — after installing, "which ad platforms can you connect to?" or "what can you do on \[platform\]?" gets you the live, current answer straight from Jumon.
 
 ## Who this is for
 
-Marketers, agencies, and founders who manage paid ad accounts and want an AI agent that can actually read and act on real account data, not just talk about strategy in the abstract.
+Anyone connecting an AI assistant to ad accounts: marketers, in-house teams, founders, and agencies. The assistant reads live account data and, with approval, can make changes.
 
 ## Learn more
 
