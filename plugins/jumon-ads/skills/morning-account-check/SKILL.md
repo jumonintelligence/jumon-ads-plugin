@@ -2,7 +2,7 @@
 name: morning-account-check
 description: "Finds what broke since yesterday across every connected ad account. Use when the user asks 'what needs me this morning', 'what broke overnight', 'daily account check', 'any disapprovals today', or 'which accounts stopped spending'. For a performance and pacing review of a longer period, use ad-performance-review."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Morning account check
@@ -15,11 +15,11 @@ Jumon's platforms and tools change over time. Discover what exists live. Never a
 
 1. Call `explore_platform` with no arguments. If no ad platform is connected, give the `connect_url` and stop. For a platform that is disconnected, give its `connect_url` and continue with the ones that are connected.
 2. Confirm which accounts are in the morning pass. If the user did not name them, cover every account they can measure and say so.
-3. State the window: yesterday compared with the trailing seven days, unless they named another one. Do not silently default. Pass the same calendar dates to every platform. Say that each platform buckets those dates in its own timezone, so the totals are approximate.
+3. State the window: yesterday compared with the seven days before yesterday, unless they named another one. Yesterday is not part of that average. Do not silently default. Pass the same calendar dates to every platform. Say that each platform buckets those dates in its own timezone, so the totals are approximate.
 
 ## What to pull
 
-On each connected platform, look for a portfolio tool whose summary covers many accounts in one call. Use it once. Do not loop a single-account report across the book.
+On each connected platform, look for a portfolio tool whose summary covers many ad accounts, or many analytics properties, in one call. Use it once. Do not loop a single-account report across the book. A platform that has that tool and has no disapproval or rejection tool is still checked. Do not mark it **Not checked**, and do not file feedback, because the disapproval tool is absent.
 
 Read portfolio results the way `ad-performance-review` does:
 
@@ -34,9 +34,9 @@ If a platform has no portfolio tool, mark that platform **Not checked** for the 
 
 ## How to judge
 
-Compare yesterday with the trailing seven-day daily average for spend and for cost per result, per account.
+Compare yesterday with the daily average of the seven days before yesterday, for spend and for cost per result, per account. Do not put yesterday inside that average.
 
-Flag, in this order: zero delivery on something that was spending, a spend spike, a cost-per-result spike, and rejected or disapproved ads. A quiet account that was already quiet is not an incident.
+Flag, in this order: zero delivery on something that was spending, a spend spike, a cost-per-result spike, and rejected or disapproved ads. A quiet day that matches this account's own recent same weekday is not zero delivery and is not a spike. A weekend judged against weekdays is that case. A quiet account that was already quiet is not an incident.
 
 Rule of thumb, scaled to each account: a move is worth a morning line when it is large against that account's own recent average, not against a universal percent. Label it as a rule of thumb. One odd hour is not a spike.
 
@@ -65,6 +65,7 @@ When this runs as a Claude scheduled task, ask no questions. State the assumed w
 - Showing skipped accounts as zero spend.
 - Calling a one-day CPA move a crisis on thin conversions.
 - Looping every account because a portfolio tool was slow. Use the pending-id retry instead.
+- Judging yesterday against an average that includes yesterday, or calling a normal weekend zero delivery.
 
 ## Related skills
 

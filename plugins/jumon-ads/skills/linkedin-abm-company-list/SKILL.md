@@ -2,7 +2,7 @@
 name: linkedin-abm-company-list
 description: "Turns LinkedIn ad engagement into a ranked ABM company list a sales team can work. Use when the user asks 'which companies engaged with our ads', 'build an ABM list from LinkedIn', 'net-new companies from our ads', 'who should sales call from LinkedIn', or 'company list from ad engagement'. For who clicked versus the stated ICP by title, seniority, or industry, use linkedin-icp-click-check."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # LinkedIn ABM company list
@@ -42,11 +42,11 @@ Lead with the three to five companies that most deserve a conversation, and the 
 
 Then a ranked table: company, domain, engagement signals, why it qualifies.
 
-Then a draft company list, ready to upload as a company-list matched audience: one company per line, with domain when you have it. Do not create the audience.
+Then a draft company list in the shape of a company-list matched audience: one company per line, with domain when you have it. Do not create the audience. It is not ready to upload until the create step has checked the matched-audience minimum and the build time.
 
 ## Draft, don't write
 
-This skill never calls `execute_write_tool` or `execute_write_batch`. The list above is a draft. Tell the user they can ask Claude to create the matched audience as a separate request.
+This skill never calls `execute_write_tool` or `execute_write_batch`. The list above is a draft. Tell the user they can ask Claude to create the matched audience as a separate request. That request follows `linkedin-audience-builder` for a company-list matched audience, including the member minimum and the multi-day build. Read those constraints there and in the tool schema. Do not promise the list can be used the day it is uploaded.
 
 ## Common mistakes
 
@@ -55,9 +55,10 @@ This skill never calls `execute_write_tool` or `execute_write_batch`. The list a
 - Building the list from job-title slices and calling it company engagement.
 - Dropping the ICP filter because the engagement ranking looked impressive.
 - Inventing domains that the tool did not return.
+- Treating the draft as ready to upload before the matched-audience minimum and build time are checked.
 
 ## Related skills
 
 - **linkedin-icp-click-check** — who is clicking, by title, seniority, industry, and company size.
-- **linkedin-audience-builder** — saved audiences from job titles, not a company upload list.
+- **linkedin-audience-builder** — company-list matched audiences, including the member minimum and the build time. This skill only drafts the company list.
 - **linkedin-account-audit** — whether the campaigns feeding this list are set up soundly.

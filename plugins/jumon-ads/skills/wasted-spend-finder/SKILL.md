@@ -2,7 +2,7 @@
 name: wasted-spend-finder
 description: "Finds money that bought no result, across every connected ad platform. Use when the user asks 'where are we wasting spend', 'zero conversion spend', 'what should we cut', 'spend with no return', or 'find the waste'. For one platform's own check, use that platform's skill, such as google-search-term-miner, linkedin-icp-click-check, or meta-breakdown-explorer."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Wasted spend finder
@@ -20,7 +20,7 @@ Jumon's platforms and tools change over time. Discover what exists live. Never a
 
 ## What to pull
 
-On each connected platform, look for the most granular spend-and-conversions view the tools expose: search terms, placements, audiences, creatives, or campaigns, in that order of preference when several exist. For a book of accounts, start from a portfolio tool to see which accounts have spend, then drill into the granular tool only for accounts that matter.
+On each connected platform, pull every granular spend-and-conversions view the tools expose: search terms, placements, audiences, creatives, and campaigns. A search-term report does not cover placements, audiences, creatives, or other campaign types. Do not stop after the first view that exists. For a book of accounts, start from a portfolio tool to see which accounts have spend, then pull those views only for accounts that matter.
 
 Load schemas with `explore_platform` and `tool_names`, then read through `execute_read_tool`. Respect `pending_account_ids`, `skipped`, and `mixed_currency`. Do not sum across currencies.
 
@@ -59,6 +59,7 @@ When this runs as a Claude scheduled task, ask no questions. State the assumed w
 - Summing waste across currencies.
 - Treating awareness spend as waste without saying you assumed a direct-response goal.
 - Pausing a converting campaign because one placement inside it is bad. Cut the placement.
+- Stopping at search terms when placements, audiences, or other campaign types also spent.
 
 ## Related skills
 

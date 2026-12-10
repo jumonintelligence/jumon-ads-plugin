@@ -2,7 +2,7 @@
 name: client-report-writer
 description: "Turns a month of ad changes and results into a client-ready report. Use when the user asks 'write the monthly client report', 'what do I tell the client', 'report on what we changed', 'performance versus last month for the client', or 'client update on the ads'. For a working performance review that is not client-ready prose, use ad-performance-review."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Client report writer
@@ -16,7 +16,7 @@ Jumon's platforms and tools change over time. Discover what exists live. Never a
 1. Call `explore_platform` with no arguments. If no ad platform is connected, give the `connect_url` and stop. Mention disconnected platforms with their `connect_url` and report on the rest.
 2. Confirm which accounts belong in this report. Do not pull in every account the user can see if they named a client set.
 3. State the period and the prior period. If they said "this month" before the month is over, say you will use the last full month unless they want the partial month. Do not silently default.
-4. Ask at most two questions: which accounts are in the report, and what the client considers success. If they skip, use every connected account they have enabled and label the goal as inferred from the campaigns.
+4. Ask at most two questions: which accounts are in the report, and what the client considers success. If they named a client, use only the accounts that belong to that client. If you cannot tell which those are, list the candidates and stop. Do not pull every connected account into that report. Use every enabled account only when they did not name a client and they skipped the account question. If they skipped the goal, label it as inferred from the campaigns.
 
 ## What to pull
 
@@ -64,6 +64,7 @@ When this runs as a Claude scheduled task, ask no questions. State the assumed m
 - Adding spend across currencies.
 - Claiming a change caused a result the dates do not support.
 - Using today and yesterday as the "month."
+- Filling a named client's report with every other account the user can see.
 
 ## Related skills
 
