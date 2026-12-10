@@ -35,7 +35,7 @@ Before installing, connect your ad accounts at [jumonintelligence.com](https://j
 This repository is the Claude plugin. The remote MCP server is `https://mcp.jumonintelligence.com/mcp` (streamable HTTP). Sign in with your Jumon account when the client asks. A person approves every write. Meta Ads is read-only for now.
 
 - **Claude** — Add Jumon from the [Claude directory](https://claude.ai/directory/jumon-intelligence) and sign in. Walkthrough: [Connect Claude to Google Ads](https://jumonintelligence.com/guides/connect-claude-to-google-ads?utm_source=github&utm_medium=readme).
-- **ChatGPT** — On a paid plan, turn on Developer mode, add an app with the server URL, and choose OAuth. Walkthrough: [Connect ChatGPT to Google Ads](https://jumonintelligence.com/guides/connect-chatgpt-to-google-ads?utm_source=github&utm_medium=readme).
+- **ChatGPT** — On the web, open Plugins, click +, and choose Add custom MCP server. Enter a name and `https://mcp.jumonintelligence.com/mcp`, choose OAuth, accept the risk warning, then Create as a plugin. Business and Enterprise/Edu get full read and write (on Business, only workspace admins and owners can add it). Pro is read-only. Walkthrough: [Connect ChatGPT to Google Ads](https://jumonintelligence.com/guides/connect-chatgpt-to-google-ads?utm_source=github&utm_medium=readme).
 - **Cursor, Grok, Gemini, Copilot, and Perplexity** — Add a custom connector with the server URL and sign in with Jumon. Setup: [Jumon MCP](https://jumonintelligence.com/mcp?utm_source=github&utm_medium=readme).
 
 Jumon chat uses the same accounts.
