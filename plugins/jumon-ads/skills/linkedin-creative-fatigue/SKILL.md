@@ -22,7 +22,7 @@ Jumon's platforms and tools change over time. Discover what exists live. Never a
 
 Look for tools whose summaries cover creative-level performance over time and creative details (age, status, copy, format). Also read frequency and the campaign's rotation or creative-selection setting when a tool exposes them. Load schemas with `explore_platform` and `tool_names`, then read through `execute_read_tool`.
 
-Pull weekly CTR, spend, clicks, and frequency where available, plus how long each creative has been live. If weekly buckets are not exposed, use the finest time split the tools offer and say what you used.
+Pull weekly CTR, spend, clicks, and frequency where available. If the reporting tool has no weekly granularity, call once per week or pull daily rows and group them into weeks, and say which you did. Get how long each creative has been live from the creative listing, not from the performance rows.
 
 If frequency, age, or a weekly split is missing, mark that input **Not checked** and, after answering, file one `report_platform_feedback` (`limitation`).
 

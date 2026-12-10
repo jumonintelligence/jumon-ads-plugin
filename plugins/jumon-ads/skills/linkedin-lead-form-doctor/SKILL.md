@@ -22,7 +22,7 @@ Jumon's platforms and tools change over time. Discover what exists live. Never a
 
 Look for tools whose summaries cover listing lead forms (questions, hidden fields, consent) and listing a sample of form responses, plus creative or campaign stats that include form opens and leads. Load schemas with `explore_platform` and `tool_names`, then read through `execute_read_tool`.
 
-For each form in scope, pull the question list, which fields are prefilled, hidden fields, and the open-to-submit picture. Read a sample of responses for junk patterns. Do not dump every response into the answer.
+For each form in scope, pull the question list, which fields are prefilled, hidden fields, and the open-to-submit picture. Get form opens per form by mapping each creative to the lead form it uses. Do not treat an account-level open total as that form's opens. Read a sample of responses for junk patterns. Do not dump every response into the answer.
 
 If responses or opens are not exposed, mark that check **Not checked** and, after answering, file one `report_platform_feedback` (`limitation`).
 
@@ -35,6 +35,8 @@ Judge friction, not taste. Rule of thumb, scaled to the offer: a high-commitment
 Check prefill. Questions that repeat data LinkedIn can already prefill add drop-off without adding qualification.
 
 Compare open-to-submit with the account's other forms in the same window. A form far behind its siblings is the problem, not "LinkedIn leads are bad."
+
+Judge Message Ad (InMail) forms and Sponsored Content forms against separate bars. Never use one open-to-submit benchmark for both.
 
 Read the sample for junk: titles or companies that miss the ICP, empty qualifying answers, or the same weak pattern repeating. A few odd leads are not a verdict.
 
