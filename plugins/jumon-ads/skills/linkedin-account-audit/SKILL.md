@@ -2,7 +2,7 @@
 name: linkedin-account-audit
 description: "When the user wants a LinkedIn Ads account audited or asks what's wrong with their LinkedIn setup: 'audit my LinkedIn account', 'why isn't LinkedIn working', 'check my LinkedIn campaigns for mistakes', 'LinkedIn health check', 'are my settings right', 'review this campaign before launch', or before scaling LinkedIn spend. Checks settings, audiences, bids, forms, offers, formats and measurement against Jumon's LinkedIn playbook. For spend and pacing numbers use ad-performance-review; to apply fixes use budget-pacing-and-optimization."
 metadata:
-  version: 1.3.0
+  version: 1.3.1
 ---
 
 # LinkedIn Account Audit
@@ -115,7 +115,7 @@ Present the playbook as Jumon's LinkedIn guidance built from real B2B accounts, 
 
 - Don't change anything from this skill. For bids, budgets and pausing, hand off to **budget-pacing-and-optimization**. Settings the tools can't write become a numbered Campaign Manager checklist.
 - Targeting edits on an active campaign may require pausing first, and can raise the bid floor. Warn the user before they apply them.
-- For spend and pacing, use **ad-performance-review**. To rerun this audit monthly, use **scheduled-automations**.
+- For spend and pacing, use **ad-performance-review**. To rerun this audit monthly, set it up as a Claude scheduled task.
 
 ## Common mistakes to avoid
 

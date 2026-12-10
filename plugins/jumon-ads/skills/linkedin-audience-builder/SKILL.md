@@ -2,7 +2,7 @@
 name: linkedin-audience-builder
 description: "When the user wants to build or update LinkedIn saved audiences — 'create an audience for CFOs and VPs of Finance', 'build a target list for this campaign', 'split this into two audiences', 'add these job titles', or 'update our saved audience'. For auditing an existing account's targeting, use linkedin-account-audit; for applying the finished audience to live campaigns, this skill hands off to budget-pacing-and-optimization."
 metadata:
-  version: 1.2.0
+  version: 1.2.1
 ---
 
 # LinkedIn Audience Builder
@@ -91,4 +91,3 @@ Confirm what was created (name, resolved facet/title count, audience-size estima
 
 - **linkedin-account-audit** — audits an account's *existing* targeting setup; use its playbook for exclusion and ACV-based targeting judgment.
 - **budget-pacing-and-optimization** — for applying a finished audience to a live campaign, toggling campaign network settings, or any other write action.
-- **scheduled-automations** — not applicable; audience creation needs human review, so it doesn't belong in an unattended run.
