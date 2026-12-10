@@ -2,7 +2,7 @@
 name: linkedin-account-audit
 description: "When the user wants a LinkedIn Ads account audited or asks what's wrong with their LinkedIn setup: 'audit my LinkedIn account', 'why isn't LinkedIn working', 'check my LinkedIn campaigns for mistakes', 'LinkedIn health check', 'are my settings right', 'review this campaign before launch', or before scaling LinkedIn spend. Checks settings, audiences, bids, forms, offers, formats and measurement against Jumon's LinkedIn playbook. For spend and pacing numbers use ad-performance-review; to apply fixes use budget-pacing-and-optimization."
 metadata:
-  version: 1.3.1
+  version: 1.3.2
 ---
 
 # LinkedIn Account Audit
@@ -28,7 +28,7 @@ For each in-scope campaign: objective, format, status, start date, cost type, bi
 
 Resolve the names of any matched audiences used in include or exclude targeting (look for a tool whose summary covers listing matched audiences). B6 depends on these names.
 
-For A7, pull the campaign's creative-selection field from the full campaign payload (`OPTIMIZED` = performance-based, `ROUND_ROBIN` = rotate evenly). For E7, pull `linkedin_get_demographic_engagement` with `dimension: "job_title"` (and `"seniority"`) for the audit window and compare against the account's stated ICP.
+For A7, pull the campaign's creative-selection field from the full campaign payload (`OPTIMIZED` = performance-based, `ROUND_ROBIN` = rotate evenly). For E7, look for a tool whose summary covers demographic engagement and include it in the schema load from Before starting. Pull job title and seniority for the audit window if the schema offers `dimension`, and compare against the account's stated ICP.
 
 Also look for tools whose summaries cover **audience size** (forecast for a targeting set) and **suggested bid / bid limits** for a campaign. Use them for checks A5, A6 and B1. If no such tool exists for the connected platform, mark those checks Not checked.
 

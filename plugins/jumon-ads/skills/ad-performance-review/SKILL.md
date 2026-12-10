@@ -2,7 +2,7 @@
 name: ad-performance-review
 description: "When the user wants to know how their ad campaigns or accounts are performing — asks things like 'how are my campaigns doing', 'give me a performance review', 'how's my ad spend', 'how are we pacing this month', or wants a cross-platform summary across their connected ad platforms (e.g. LinkedIn, Google Ads, Meta, Microsoft Advertising). Also use for 'spend report', 'ROAS check', or 'campaign health check'. For pausing, resuming, or adjusting budgets/bids based on the review, use budget-pacing-and-optimization after this skill's diagnosis."
 metadata:
-  version: 1.9.1
+  version: 1.9.2
 ---
 
 # Ad Performance Review
@@ -65,9 +65,11 @@ If a tool response includes `assumed_date_range` (including `time_zone`), `metad
 
 ## LinkedIn company and demographic engagement
 
+Look for a tool whose summary covers company-level ad engagement, and a tool whose summary covers demographic engagement. Load both schemas in one `explore_platform` call with `tool_names` before using either.
+
 **Companies / net-new companies**
 
-1. Prefer `linkedin_get_company_engagement` over raw `MEMBER_COMPANY` analytics.
+1. Prefer the company-engagement tool over raw `MEMBER_COMPANY` analytics.
 2. `mode=ranked` (default) + optional compare dates for growth deltas on the **current page only** — do not invent “new logos” from that join.
 3. `mode=new_engagers` + required compare dates for companies visible now but absent from the compare window. Surface privacy false-“new” and truncation limitations; if truncated, say the list is not authoritative until filters/dates are narrowed.
 4. Scope large accounts with `campaign_ids` / `creative_ids`; page with `offset` while `has_more`.
@@ -75,7 +77,7 @@ If a tool response includes `assumed_date_range` (including `time_zone`), `metad
 
 **Industry / seniority / title / size / geo**
 
-1. Prefer `linkedin_get_demographic_engagement` with `dimension` over raw MEMBER_* analytics.
+1. Prefer the demographic-engagement tool, passing `dimension` if the schema offers it, over raw MEMBER_* analytics.
 2. Do **not** send users to reconnect for sparse `segment_label` — reconnect is company-tool only.
 3. Disclose that dimension slices are not rollups of company engagement.
 
