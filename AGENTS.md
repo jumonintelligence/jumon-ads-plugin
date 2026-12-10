@@ -21,7 +21,18 @@ reference to the hosted Jumon MCP server. No build, no test suite, no CI.
 | `.cursor/skills/` | Repo-local agent skills (authoring and workflow, not shipped) |
 
 Shipped skills: `ad-performance-review`, `budget-pacing-and-optimization`,
-`scheduled-automations`, `linkedin-account-audit`, `linkedin-audience-builder`.
+`morning-account-check`, `client-report-writer`, `wasted-spend-finder`,
+`new-client-audit`, `budget-allocation-planner`, `linkedin-account-audit`,
+`linkedin-audience-builder`, `linkedin-abm-company-list`,
+`linkedin-icp-click-check`, `linkedin-lead-form-doctor`,
+`linkedin-bid-and-pacing-check`, `linkedin-creative-fatigue`,
+`google-search-term-miner`, `google-negative-keyword-builder`,
+`google-conversion-setup-check`, `google-bid-target-audit`,
+`google-campaign-plan`, `google-rsa-writer`, `google-pmax-search-terms`,
+`microsoft-negatives-sync`, `microsoft-recommendations-triage`,
+`microsoft-auction-insights`, `meta-account-health`, `meta-creative-fatigue`,
+`meta-breakdown-explorer`, `meta-audience-planner`, `reddit-performance-check`,
+`ga4-landing-page-check`, `ga4-conversion-reconciliation`.
 
 ## Key invariants
 
