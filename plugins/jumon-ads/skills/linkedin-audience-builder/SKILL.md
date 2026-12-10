@@ -2,7 +2,7 @@
 name: linkedin-audience-builder
 description: "When the user wants to build or update LinkedIn saved audiences — 'create an audience for CFOs and VPs of Finance', 'build a target list for this campaign', 'split this into two audiences', 'add these job titles', or 'update our saved audience'. For auditing an existing account's targeting, use linkedin-account-audit; for applying the finished audience to live campaigns, this skill hands off to budget-pacing-and-optimization."
 metadata:
-  version: 1.2.2
+  version: 1.2.3
 ---
 
 # LinkedIn Audience Builder
@@ -11,7 +11,7 @@ You are building or updating LinkedIn **saved audiences** (`adTargetTemplate` �
 
 ## Before starting
 
-1. Call `explore_platform` with `platform: "linkedin"`. Jumon's tools change over time, so discover them live. Never assume tool names or field shapes from memory. In one `explore_platform` call with `tool_names`, load the schemas for the tools whose summaries cover creating a saved audience, updating a saved audience, resolving targeting entities, estimating audience size, and applying a saved audience when you are applying. Do that before calling any of them.
+1. Call `explore_platform` with `platform: "linkedin"`. Jumon's tools change over time, so discover them live. Never assume tool names or field shapes from memory. In one `explore_platform` call with `tool_names`, load the schemas for the tools whose summaries cover creating a saved audience, updating a saved audience, resolving targeting entities, estimating audience size, and applying a saved audience. Do that before calling any of them. Load the apply schema in this call even when you do not yet know whether the user wants it applied.
 2. Confirm the ad account and, in one message, batch every open question:
    - What is this audience for (which campaign, or just a reusable template for now)?
    - Does it need to be split into more than one audience (e.g. by seniority or function)? If the user's ask implies a split (different titles for different roles), propose the split back to them rather than building one giant list.
@@ -25,8 +25,8 @@ Know this before you promise anything:
 - Employer / employersPast / employersAll facets are rejected by LinkedIn on saved audiences, so Jumon keeps them in an overlay and merges them back in when the audience is read or applied **through Jumon**. They are not on LinkedIn's copy of the audience: if anyone applies it from Campaign Manager, the employer exclusions are silently dropped. Tell the user this whenever you put employer facets on a saved audience.
 - **When company exclusions must hold in Campaign Manager** (the user or their team applies audiences there, or they ask for durable competitor/customer suppression), use a company list instead of employer facets:
   1. Resolve each company to its organization URN. Look for a tool whose summary covers resolving targeting entities, and use the schema loaded in Before starting.
-  2. Create a company-list matched audience from those URNs if the schema offers `kind: company_list`, or reuse an existing one. Look for tools whose summaries cover creating a matched audience and listing matched audiences, and load both schemas in one `explore_platform` call with `tool_names`.
-  3. Take its `destinationSegmentId` if the schema offers it, from the tool whose summary covers listing matched audiences.
+  2. Look for tools whose summaries cover creating a matched audience and listing matched audiences, and load both schemas in one `explore_platform` call with `tool_names` before creating anything. Then create a company-list matched audience from those URNs if the loaded schema offers `kind: company_list`, or reuse an existing one.
+  3. From the list response, take `destinationSegmentId` when that response includes it. Do not skip it because the request schema does not list the field. If the response does not include it, say the Campaign Manager exclusion is not attached yet.
   4. Put that segment in the saved audience's `exclude` under `urn:li:adTargetingFacet:audienceMatchingSegments`.
   LinkedIn stores this on the saved audience itself, so Campaign Manager keeps it. LinkedIn accepts the segment while it is still building, but a list takes **2 to 4 days** to finish building, so the suppression is not effective right away. A list of a few small companies may match fewer than ~300 members: LinkedIn still accepts it as an exclusion on the saved audience, but whether a campaign using it activates cleanly is unverified, so tell the user to check the campaign in Campaign Manager before launch.
 - It **cannot hold uploaded email/contact lists or company lists.** Those are LinkedIn **matched audiences** (DMP segments), a separate object. If the user wants "exclude our customer list" or "exclude these named competitors" and that list isn't a small set you can resolve as `employers`/`employersAll` facet entities, use a matched audience instead: check `explore_platform` for tools whose summaries cover listing, creating and applying matched audiences, reuse an existing list if one matches, otherwise create one from the user's list, then either exclude it on the saved audience (the company-list steps above) or apply it to the campaign as an exclusion. Never imply the employer facets alone cover it. A matched audience used for *targeting* needs at least 300 matched members before a campaign can use it, and LinkedIn takes time to match an upload, so tell the user it may not be usable right away. If the user's LinkedIn connection is missing the matched-audience permission, they need to reconnect LinkedIn in Jumon.
@@ -67,7 +67,7 @@ Whatever the source, state it plainly in the draft ("from HubSpot closed-won + o
 If the user wants the audience live now:
 
 1. This is where Audience Expansion, LinkedIn Audience Network, and location type get decided — as campaign settings, not audience settings. Get explicit answers (defaults per the playbook: Expansion off, Audience Network off for lead gen/conversion, permanent location) rather than leaving them on whatever the campaign already has.
-2. Do not apply to an ACTIVE campaign unless the user explicitly says so and gives a reason. If the schema offers `apply_to_active`, set it only then, with the user's `why`. Prefer cloning the campaign as DRAFT first and applying there, and only override on ACTIVE campaigns when the user explicitly says so. Look for the tool whose summary covers applying a saved audience, and use the schema loaded in Before starting.
+2. Before applying, load the schema for the tool whose summary covers applying a saved audience if that schema is not already loaded, with `explore_platform` and `tool_names`. Do not apply to an ACTIVE campaign unless the user explicitly says so and gives a reason. If that loaded schema offers `apply_to_active`, set it only then, with the user's `why`. Prefer cloning the campaign as DRAFT first and applying there, and only override on ACTIVE campaigns when the user explicitly says so.
 3. Remind the user this stamps the audience once; it won't follow future edits to the saved audience.
 4. For the network-setting toggles themselves, hand off to `budget-pacing-and-optimization`. If you are already in this flow and need the toggle, look for a tool whose summary covers disabling campaign network settings and load its schema with `explore_platform` and `tool_names`, rather than treating it as part of audience creation.
 
