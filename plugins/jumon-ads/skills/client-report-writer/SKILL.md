@@ -15,7 +15,7 @@ Jumon's platforms and tools change over time. Discover what exists live. Never a
 
 1. Call `explore_platform` with no arguments. If no ad platform is connected, give the `connect_url` and stop. Mention disconnected platforms with their `connect_url` and report on the rest.
 2. Confirm which accounts belong in this report. Do not pull in every account the user can see if they named a client set.
-3. State the period and the prior period. If they said "this month" before the month is over, say you will use the last full month unless they want the partial month. Do not silently default.
+3. State the period and the prior period. Treat "this month" as the last full month unless the user means month to date. Say which period you are using. Do not silently default.
 4. Ask at most two questions: which accounts are in the report, and what the client considers success. If they named a client, use only the accounts that belong to that client. If you cannot tell which those are, list the candidates and stop. Do not pull every connected account into that report. Use every enabled account only when they did not name a client and they skipped the account question. If they skipped the goal, label it as inferred from the campaigns.
 
 ## What to pull
@@ -24,7 +24,7 @@ For each platform in the report, look for a tool whose summary covers change his
 
 Pass the same calendar dates to every platform. Do not shift dates to fake one timezone.
 
-If change history is not exposed on a platform, mark **what we changed** as **Not checked** there and, after answering, file one `report_platform_feedback` (`limitation`). Still write the results.
+Platform change history may be missing, and Jumon's own change log only holds changes made through Jumon. When that is the case, build **what we changed** from visible evidence: campaigns that started, ended, or paused in the period, and budget changes visible in the reports. Mark that list as inferred, and ask the user to add anything else. After answering, file one `report_platform_feedback` (`limitation`) for the missing history. Still write the results.
 
 ## How to judge
 

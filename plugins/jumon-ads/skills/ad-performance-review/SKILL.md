@@ -1,6 +1,6 @@
 ---
 name: ad-performance-review
-description: "When the user wants to know how their ad campaigns or accounts are performing — asks things like 'how are my campaigns doing', 'give me a performance review', 'how's my ad spend', 'how are we pacing this month', or wants a cross-platform summary across their connected ad platforms (e.g. LinkedIn, Google Ads, Meta, Microsoft Advertising). Also use for 'spend report', 'ROAS check', or 'campaign health check'. For pausing, resuming, or adjusting budgets/bids based on the review, use budget-pacing-and-optimization after this skill's diagnosis."
+description: "When the user wants to know how their ad campaigns or accounts are performing, on one platform or across platforms — asks things like 'how are my campaigns doing', 'how did our LinkedIn campaigns do in November', 'give me a performance review', 'how's my ad spend', 'how are we pacing this month', 'why did CPA, CTR, or spend change', or wants a cross-platform summary across their connected ad platforms (e.g. LinkedIn, Google Ads, Meta, Microsoft Advertising). Also use for 'spend report', 'ROAS check', or 'campaign health check'. For pausing, resuming, or adjusting budgets/bids based on the review, use budget-pacing-and-optimization after this skill's diagnosis."
 metadata:
   version: 1.9.2
 ---
@@ -15,7 +15,7 @@ Jumon's platform and tool catalog changes over time — new platforms and tools 
 
 1. Call `explore_platform` with no arguments to see which platforms are connected and usable right now. Only review platforms that are connected — for disconnected ones, surface the `connect_url` from the response and move on.
 2. If the user named a specific platform or account, skip straight to it. If they asked generally ("how's everything doing"), review every connected platform returned by `explore_platform` — don't limit yourself to platforms you happen to recall from past sessions.
-3. Confirm the time window before pulling data. If the user did not give one, state the range you will assume (this mirrors Jumon's own disambiguation protocol — do not silently default). Prefer a **closed multi-day** window over today/yesterday for cross-platform reviews. Pass the **same calendar dates** to every platform — do not shift dates per platform to fake a shared UTC wall-clock window. Same calendar labels are **not** the same wall-clock windows: LinkedIn/Reddit use UTC days; Google/Meta use each account's timezone; Microsoft uses `ReportTimeZone`. Cross-platform totals are approximate.
+3. Confirm the time window before pulling data. If the user did not give one, state the range you will assume (this mirrors Jumon's own disambiguation protocol — do not silently default). If they said "this month" and the month has only just started, offer month to date against the same days of last month, or the last full month, and state which you will use. Prefer a **closed multi-day** window over today/yesterday for cross-platform reviews. Pass the **same calendar dates** to every platform — do not shift dates per platform to fake a shared UTC wall-clock window. Same calendar labels are **not** the same wall-clock windows: LinkedIn/Reddit use UTC days; Google/Meta use each account's timezone; Microsoft uses `ReportTimeZone`. Cross-platform totals are approximate.
 
 ## Finding the right tool on each platform
 
@@ -52,6 +52,16 @@ A good review is not one dump per platform. Structure the answer as:
 3. **What's driving it** — the campaigns or ad sets responsible for the biggest spend or the biggest pacing deviation, not every row of data.
 4. **What needs a decision** — flag anything that looks like it needs a pause, budget change, or investigation, but do not take action in this skill. Hand off to `budget-pacing-and-optimization` if the user wants to act on it.
 5. **Timezone footnote (required for cross-platform)** — end with a short data-source note listing each platform's reporting timezone (from `assumed_date_range.time_zone`, account metadata, or Microsoft `report_time_zone`). State that cross-platform totals are approximate and were **not** normalized to UTC.
+
+### Why a metric changed
+
+When the user asks why CPA, CTR, or spend changed, do not stop at the headline:
+
+1. Compare the two periods, and state both ranges.
+2. Break the change down by campaign.
+3. Then break it down by that platform's own drivers: bid, budget, audience, creative, and tracking.
+
+Name the campaigns and the driver that moved the number.
 
 ### Reading dedicated pacing tools (especially LinkedIn)
 

@@ -49,6 +49,8 @@ Do not sum mixed currencies. Do not hide timezone differences if you compare pla
 
 ## Output
 
+When every account has no spend, skip the ranked list. The output is a setup checklist covering tracking, conversions, and structure. Say there was no delivery in one line, and list what you checked.
+
 Lead with the top fixes in a few sentences, and the spend sitting on the worst ones.
 
 Then **top 10 fixes**, ranked: fix, platform and account, impact, effort, and whether it is a draft change or a client task.

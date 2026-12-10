@@ -34,7 +34,7 @@ If a trend or a budget is missing, mark that row **Not checked** and, after answ
 
 Prefer marginal return over the average. A campaign with a great average CPA that cannot spend more is not where the next dollar goes. A campaign with a worse average that is limited by budget and still converting can be.
 
-Take money from spend that is above the waste bar in `wasted-spend-finder`, from campaigns that cannot deliver, and from campaigns whose recent cost per result has worsened against their own prior window. Do not strip a campaign that is still ramping.
+Take money from spend that is above the waste bar in `wasted-spend-finder`, from campaigns that cannot deliver, and from campaigns whose recent cost per result has worsened against their own prior window. Do not strip a campaign that is still ramping. When nothing clears the waste bar, take from the worst cost per result relative to the best, and say that is the rule you used.
 
 Never sum mixed currencies, and never move a dollar from one currency to another as if they were the same unit. Show those plans separately.
 

@@ -32,6 +32,10 @@ If a platform only exposes campaign totals, say the waste list there is campaign
 
 Scale the bar to each account. Rule of thumb: spend above about twice that account's average cost per conversion, with zero of the result you are counting, after the lag window you stated. Label the multiple as a rule of thumb. A line under that bar with zero conversions is a watch item, not waste.
 
+Lead-form leads and website conversions both count unless the user says otherwise. Never add view-through conversions without saying so.
+
+When the account has too few conversions for that twice-average-cost bar to mean anything, say the bar cannot be set. Rank by spend with zero results instead.
+
 Brand and awareness spend is not waste just because it has no direct conversions. Hold it out when the user said so, or label it separately when you inferred the goal.
 
 A placement, query, or audience with zero conversions and serious spend outranks a campaign that is merely inefficient. Inefficient-but-converting spend is not this list. Point that at `budget-allocation-planner`.
