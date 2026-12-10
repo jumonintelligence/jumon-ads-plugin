@@ -46,7 +46,7 @@ Then draft targeting exclusions: facet, current state, proposed exclusion, and w
 
 ## Draft, don't write
 
-This skill never calls `execute_write_tool` or `execute_write_batch`. Exclusions are a draft. Tell the user they can ask Claude to apply them as a separate request. Targeting edits are not a budget change. For pause, budget, or bid drafts, `budget-pacing-and-optimization` applies the change.
+This skill never calls `execute_write_tool` or `execute_write_batch`. Exclusions are a draft: facet, current state, proposed exclusion, campaigns. Tell the user they can ask Claude to apply them as a separate request.
 
 ## Running unattended
 

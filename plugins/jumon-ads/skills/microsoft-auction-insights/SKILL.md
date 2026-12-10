@@ -46,7 +46,7 @@ Note metrics the tool did not return. Do not fill them with zeros.
 
 ## Draft, don't write
 
-This skill never calls `execute_write_tool` or `execute_write_batch`. There is no change list unless you are stating a hypothesis. Tell the user a bid or budget change is a separate request. `budget-pacing-and-optimization` applies pause, budget, and bid changes.
+This skill never calls `execute_write_tool` or `execute_write_batch`. The competitor table is the deliverable. Tell the user a bid or budget change is a separate request. `budget-pacing-and-optimization` applies pause, budget, and bid changes.
 
 ## Common mistakes
 
