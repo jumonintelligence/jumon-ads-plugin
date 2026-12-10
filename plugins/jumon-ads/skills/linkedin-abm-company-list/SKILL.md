@@ -2,7 +2,7 @@
 name: linkedin-abm-company-list
 description: "Turns LinkedIn ad engagement into a ranked ABM company list a sales team can work. Use when the user asks 'which companies engaged with our ads', 'build an ABM list from LinkedIn', 'net-new companies from our ads', 'who should sales call from LinkedIn', or 'company list from ad engagement'. For who clicked versus the stated ICP by title, seniority, or industry, use linkedin-icp-click-check."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # LinkedIn ABM company list
@@ -14,7 +14,7 @@ Jumon's platforms and tools change over time. Discover what exists live. Never a
 ## Before starting
 
 1. Call `explore_platform` with no arguments. If LinkedIn is not connected, give the `connect_url` and stop.
-2. Confirm the ad account. If more than one account matches, list them and ask.
+2. Confirm the ad account. If the user named no account and several have spend, ask which one. When running unattended, pick the account with the most spend in the window and say so. Judge against the ICP of the advertiser whose account it is, not the user's own business, and say which ICP you used.
 3. State the date window, and a compare window when the user wants net-new companies. If they did not name dates, say the range you will use. Do not silently default. Prefer a closed multi-day window.
 4. Ask at most two questions, and only if the answer changes who qualifies: the ICP (industry, company size, geography) and whether they want the most engaged companies, net-new companies, or both. If they skip, infer from campaign targeting and label it as inferred.
 
@@ -28,6 +28,8 @@ If a field you need is not exposed, mark that part **Not checked** and, after an
 
 ## How to judge
 
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
+
 Filter to the ICP first. Companies outside it go in a short "outside ICP" note, not on the upload list.
 
 Separate real engagement from one-click noise. Rule of thumb, scaled to this account: one click with no other signal and negligible delivery is noise. Repeat engagement, several signal types, or meaningful delivery qualifies. Say that this bar is a rule of thumb.
@@ -35,6 +37,8 @@ Separate real engagement from one-click noise. Rule of thumb, scaled to this acc
 Treat "new" carefully. A company missing from the compare window because of a privacy threshold is not a new logo. If the result is truncated, say the net-new list is not complete. Do not present it as the full set of companies that showed up.
 
 Company engagement is not a rollup of job-title or seniority slices. Do not mix those cuts into this list.
+
+**How far to read.** Rank by engagement, since that is the measure on this list. Go deep enough to cover most of the engagement. Show the top rows in the table, and state how many rows you did not review.
 
 ## Output
 

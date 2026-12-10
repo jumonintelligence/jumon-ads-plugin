@@ -1,8 +1,8 @@
 ---
 name: morning-account-check
-description: "Finds what broke since yesterday across every connected ad account. Use when the user asks 'what needs me this morning', 'what broke overnight', 'daily account check', 'any disapprovals today', or 'which accounts stopped spending'. For a performance and pacing review of a longer period, use ad-performance-review."
+description: "Finds what broke since yesterday across every connected ad account. Use when the user asks 'what needs me this morning', 'what broke overnight', 'daily account check', 'any disapprovals today', or 'which accounts stopped spending'. For a performance and pacing review of a longer period, or for why CPA, CTR, or spend changed, use ad-performance-review."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Morning account check
@@ -19,7 +19,7 @@ Jumon's platforms and tools change over time. Discover what exists live. Never a
 
 ## What to pull
 
-On each connected platform, look for a portfolio tool whose summary covers many ad accounts, or many analytics properties, in one call. Use it once. Do not loop a single-account report across a large book of accounts. A platform that has that tool and has no disapproval or rejection tool is still checked. Do not mark it **Not checked**, and do not file feedback, because the disapproval tool is absent.
+On each connected platform, look for a portfolio tool whose summary covers many ad accounts, or many analytics properties, in one call. Use it once per date range. A portfolio tool returns one total for the date range you pass, so pull yesterday and the seven-day baseline as two separate calls per platform. Do not loop a single-account report across a large book of accounts. A platform that has that tool and has no disapproval or rejection tool is still checked. Do not mark it **Not checked**, and do not file feedback, because the disapproval tool is absent.
 
 Read portfolio results the way `ad-performance-review` does:
 
@@ -33,6 +33,8 @@ Also look for tools whose summaries cover delivery errors, disapprovals, or reje
 If a platform has no portfolio tool, fall back to its single-account reporting tool when the user has only a handful of accounts on that platform. Mark that platform **Not checked** only when there are too many accounts to cover one by one, and say how many were skipped. Do not loop a single-account report across a large book of accounts. In an interactive run, file `report_platform_feedback` (`limitation`) for a missing portfolio tool at most once. Do not file it on an unattended run.
 
 ## How to judge
+
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
 
 Compare yesterday with the daily average of the seven days before yesterday, for spend and for cost per result, per account. Do not put yesterday inside that average.
 

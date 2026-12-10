@@ -2,7 +2,7 @@
 name: meta-account-health
 description: "Checks Meta ad delivery, opportunity score, and Pixel or Conversions API quality. Use when the user asks 'Meta account health', 'why are my Meta ads not delivering', 'disapproved ads', 'Pixel quality', 'Conversions API dataset quality', or 'Meta opportunity score'. For tired Meta ads rather than account health, use meta-creative-fatigue."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Meta account health
@@ -27,6 +27,8 @@ Pull the error or recommendation, the object it attaches to, and any quality or 
 If delivery errors or dataset quality are not exposed, mark that part **Not checked** and, after answering, file one `report_platform_feedback` (`limitation`).
 
 ## How to judge
+
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
 
 Rank issues that stop spend or blind measurement above score cosmetics.
 

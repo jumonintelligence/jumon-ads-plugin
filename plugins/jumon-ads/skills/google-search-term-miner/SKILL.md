@@ -2,7 +2,7 @@
 name: google-search-term-miner
 description: "Sorts every Google Ads search query into keep, review, or exclude. Use when the user asks 'which search terms should I keep', 'mine my search terms', 'what queries are we paying for', 'search term report', or 'which queries should become keywords'. For building the safe negative list from those excludes, use google-negative-keyword-builder."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Google search term miner
@@ -27,6 +27,8 @@ Pull the query, campaign, ad group, match context if present, cost, conversions,
 If cost or conversions are not on the search-term result, mark that column **Not checked** and, after answering, file one `report_platform_feedback` (`limitation`).
 
 ## How to judge
+
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
 
 - **Keep** — the query converted, or it is clearly on-intent with enough volume to judge and it is not already covered by a tight keyword. Promote converting queries that have no keyword. Pick a match type from the query's specificity: a precise query can be exact or phrase; do not default everything to broad.
 - **Exclude** — the query is irrelevant, or it is wasteful. Rule of thumb, scaled to this account: spend above about twice the account's average cost per conversion, with zero conversions, after you have allowed for conversion lag. Say that the multiple is a rule of thumb. Never mark a brand term for exclusion unless the user asked to.

@@ -2,7 +2,7 @@
 name: google-conversion-setup-check
 description: "Checks whether Google Ads is optimizing toward the right conversion actions. Use when the user asks 'are my conversions set up right', 'too many primary conversions', 'which conversion should be primary', 'Google Ads is optimizing for the wrong thing', or 'check conversion actions'. For whether tCPA or tROAS targets are realistic, use google-bid-target-audit."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Google conversion setup check
@@ -27,6 +27,8 @@ Pull each action's name, category, primary or secondary flag, counting setting, 
 If primary versus secondary is not exposed, mark that check **Not checked** and, after answering, file one `report_platform_feedback` (`limitation`).
 
 ## How to judge
+
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
 
 Too many primary actions means smart bidding is chasing a blend. Recommend one primary, or a small set that all mean the same business result. Everything else becomes secondary.
 

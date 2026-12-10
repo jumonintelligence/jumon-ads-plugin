@@ -2,7 +2,7 @@
 name: meta-creative-fatigue
 description: "Finds tired Meta ads from frequency, CTR, CPM, and CPA, and drafts a refresh. Use when the user asks 'which Meta ads are fatigued', 'Meta creative fatigue', 'frequency is high on Facebook', 'CPM is rising on this ad', or 'which Meta ads should we refresh'. This is the Meta check. For LinkedIn ads, use linkedin-creative-fatigue."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Meta creative fatigue
@@ -25,6 +25,8 @@ Look for a tool whose summary covers ad-level performance over time, including f
 If the tool cannot split by day or week, say the verdict is based on the whole window versus nothing earlier, and mark the trend **Not checked**. After answering, file one `report_platform_feedback` (`limitation`).
 
 ## How to judge
+
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
 
 Judge each ad against itself.
 

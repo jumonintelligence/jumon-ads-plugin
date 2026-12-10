@@ -2,7 +2,7 @@
 name: linkedin-audience-builder
 description: "When the user wants to build or update LinkedIn saved audiences — 'create an audience for CFOs and VPs of Finance', 'build a target list for this campaign', 'split this into two audiences', 'add these job titles', or 'update our saved audience'. For auditing an existing account's targeting, use linkedin-account-audit; for applying the finished audience to live campaigns, this skill hands off to budget-pacing-and-optimization."
 metadata:
-  version: 1.2.3
+  version: 1.3.0
 ---
 
 # LinkedIn Audience Builder
@@ -46,7 +46,7 @@ Whatever the source, state it plainly in the draft ("from HubSpot closed-won + o
 
 ## Resolving facets
 
-1. Look for a tool whose summary covers resolving targeting entities and use the schema loaded in Before starting. Call it for every raw title/seniority/industry/etc. the user or CRM gave you — never hand a name straight to `targeting_criteria` if the schema offers that field. Note that `seniorities` and `jobFunctions` (among others) have no keyword search; for those you list the full facet and match by name yourself.
+1. Look for a tool whose summary covers resolving targeting entities and use the schema loaded in Before starting. Call it for every raw title/seniority/industry/etc. the user or CRM gave you — never hand a name straight to `targeting_criteria` if the schema offers that field. When a requested job title has no LinkedIn entity, offer the closest titles that did resolve, mark the swap in the draft, and ask before creating. Do not silently substitute. Note that `seniorities` and `jobFunctions` (among others) have no keyword search; for those you list the full facet and match by name yourself.
 2. Build `targeting_criteria` as `{"include": {"and": [{"or": {facetUrn: [entityUrns]}}]}, "exclude": {"or": {...}}}` only from resolved URNs.
 3. Before creating anything, look for a tool whose summary covers estimating audience size and use the schema loaded in Before starting. Call it with the resolved `targeting_criteria` if the schema offers that field, and surface the estimate (and the under-300 / active-count-null hints if they appear) — this is also when to apply the playbook's audience-size judgment (small budget → one larger audience, not many niche ones).
 
@@ -73,7 +73,7 @@ If the user wants the audience live now:
 
 ## After creating
 
-Confirm what was created (name, resolved facet/title count, audience-size estimate), and whether it was only saved as a template or also applied to campaigns.
+Confirm what was created (name, resolved facet/title count, audience-size estimate), and whether it was only saved as a template or also applied to campaigns. After the real create, read the audience back and confirm the stored facets match the draft the user approved. Say what differs.
 
 ## Common mistakes to avoid
 

@@ -2,7 +2,7 @@
 name: budget-pacing-and-optimization
 description: "When the user wants to act on ad account performance — pause or resume a campaign or creative, change a bid or budget, reallocate spend, or otherwise optimize a live account based on pacing or performance data. Triggers on 'pause this campaign', 'this is overspending', 'increase the budget', 'adjust bids', 'scale this up', or 'kill this ad'. Use ad-performance-review first if the user hasn't already diagnosed what needs to change."
 metadata:
-  version: 1.4.1
+  version: 1.5.0
 ---
 
 # Budget Pacing and Optimization
@@ -62,6 +62,8 @@ If `execute_write_batch` isn't available, fall back to `execute_write_tool` one 
 ## Guardrails you must respect, not just describe
 
 - Write tools may enforce server-side guardrails (e.g. capping how large a single budget or bid change can be per call). Treat a guardrail rejection as a real constraint, not a bug — don't retry with slightly different parameters hoping it slips through.
+- Before a budget cut, say that putting the cut back later may itself exceed the server-side change limit, so the user should plan the undo. Surface that limit from the tool's response or schema. Never state a percentage yourself.
+- Do not promise a dry-run preview when the tool's schema offers none. Show the exact before and after in the plan instead.
 - If a tool's response or schema exposes an explicit override parameter for bypassing a guardrail, only use it after the user has explicitly explained why the larger change is intentional, and carry that reasoning through in the call.
 - Every write should carry a short, honest explanation of what you're changing and why — this becomes part of the account's audit trail in Jumon, when the tool supports one. Keep it concise and specific ("pausing due to 3x CPA vs. target over the last 7 days"), not generic ("optimizing performance").
 

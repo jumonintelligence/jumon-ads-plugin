@@ -2,7 +2,7 @@
 name: microsoft-recommendations-triage
 description: "Grades Microsoft Advertising recommendations as accept, test, or ignore. Use when the user asks 'which Microsoft recommendations should I accept', 'Bing recommendations', 'are these bid opportunities worth it', 'Microsoft wants me to raise the budget', or 'triage Microsoft suggestions'. For who you are losing auctions to, use microsoft-auction-insights."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Microsoft recommendations triage
@@ -25,6 +25,8 @@ Look for tools whose summaries cover recommendations, bid opportunities, and bud
 If recommendations are not exposed, mark the triage **Not checked** and, after answering, file one `report_platform_feedback` (`limitation`).
 
 ## How to judge
+
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
 
 Many recommendations exist to raise spend. Grade each one:
 

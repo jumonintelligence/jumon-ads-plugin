@@ -2,7 +2,7 @@
 name: google-pmax-search-terms
 description: "Shows what Performance Max is actually matching in search, including brand and junk themes. Use when the user asks 'what is PMax bidding on', 'Performance Max search terms', 'is PMax stealing brand', 'PMax search categories', or 'Performance Max versus our Search campaigns'. For query-level keep or exclude on Search campaigns, use google-search-term-miner."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Google Performance Max search terms
@@ -27,6 +27,8 @@ If the result is categories rather than every query, say that. Do not pretend a 
 If no tool exposes Performance Max search terms, mark the check **Not checked**, tell the user it is not available through Jumon today, and file one `report_platform_feedback` (`limitation`). Do not invent themes.
 
 ## How to judge
+
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
 
 Brand cannibalization: PMax spending on the brand while a Search brand campaign exists. That is overlap, not extra demand, unless the user wants PMax to cover brand.
 

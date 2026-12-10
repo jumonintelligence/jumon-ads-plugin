@@ -2,7 +2,7 @@
 name: meta-breakdown-explorer
 description: "Finds which Meta age, gender, placement, platform, device, or region segments to scale or cut. Use when the user asks 'Meta breakdowns', 'which placements work', 'age and gender performance', 'Instagram versus Facebook results', 'results by region on Meta', or 'where do Meta results come from'. For tired ads rather than segments, use meta-creative-fatigue."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Meta breakdown explorer
@@ -25,6 +25,8 @@ Look for a tool whose summary covers performance breakdowns by age, gender, plac
 Pull spend, results, and cost per result per segment. If a breakdown is not offered, mark it **Not checked** and, after answering, file one `report_platform_feedback` (`limitation`). Do not skip the ones that are offered.
 
 ## How to judge
+
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
 
 Separate a real difference from a small sample. Rule of thumb, scaled to this account: a segment needs enough spend to have bought at least a couple of the account's typical results before you cut it, and a scale candidate needs both a better cost per result and enough volume that one conversion did not create the rate. Label that bar as a rule of thumb.
 

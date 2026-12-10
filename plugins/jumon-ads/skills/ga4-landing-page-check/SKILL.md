@@ -2,7 +2,7 @@
 name: ga4-landing-page-check
 description: "Compares ad clicks with GA4 sessions, engagement, and key events by landing page. Use when the user asks 'clicks versus sessions', 'which landing pages waste ad clicks', 'GA4 landing page check', 'engagement rate on paid pages', or 'why do clicks not show up in GA4'. For platform-reported conversions versus GA4 key events, use ga4-conversion-reconciliation."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # GA4 landing page check
@@ -27,6 +27,8 @@ Match pages on the URL path. Say when tracking parameters stop a clean match, an
 If landing-page clicks are not exposed on a platform, mark that platform's click side **Not checked** and, after answering, file one `report_platform_feedback` (`limitation`).
 
 ## How to judge
+
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
 
 Click-to-session loss: many ad clicks and far fewer GA4 sessions on the same page. Likely causes to name, not to assert as fact: tagging missing on that URL, a redirect that drops the click id, a consent banner that blocks the tag, or the dates not being the same wall-clock day. Pick the likely cause from the evidence (one page versus every page, one platform versus all).
 

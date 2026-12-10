@@ -2,7 +2,7 @@
 name: google-campaign-plan
 description: "Turns a product or landing page into a full Google Search campaign plan. Use when the user asks 'plan a search campaign', 'build a campaign from this landing page', 'keyword and ad group structure', 'how should I launch this on Google', or 'draft a new search campaign'. For writing the RSA copy once the structure exists, use google-rsa-writer."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Google campaign plan
@@ -25,6 +25,8 @@ Look for tools whose summaries cover keyword ideas and keyword metrics (volume, 
 Also look for existing campaigns that already cover the same themes, so the plan does not duplicate them. If ideas or metrics are not exposed, say the plan cannot be grounded in volume, mark that part **Not checked**, and, after answering, file one `report_platform_feedback` (`limitation`).
 
 ## How to judge
+
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
 
 Group keywords into themes a person would understand. One ad group, one theme. Do not dump every idea into a single ad group.
 

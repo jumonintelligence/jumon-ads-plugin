@@ -2,7 +2,7 @@
 name: microsoft-auction-insights
 description: "Shows who you compete with in Microsoft Advertising auctions and what changed. Use when the user asks 'Microsoft auction insights', 'who is beating us on Bing', 'impression share dropped in Microsoft', 'competitor overlap on Microsoft', or 'top of page rate versus competitors'. For whether to accept Microsoft's bid and budget suggestions, use microsoft-recommendations-triage."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Microsoft auction insights
@@ -25,6 +25,8 @@ Look for a tool whose summary covers auction insights: impression share, overlap
 Pull the same metrics for the comparison period, or whatever comparison the tool supports. If the tool returns one period only, say the "what changed" column is **Not checked** and, after answering, file one `report_platform_feedback` (`limitation`).
 
 ## How to judge
+
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
 
 Read impression share together with overlap and outranking. A competitor with high overlap and high outranking share is actually beating you on the same auctions. A name with tiny overlap is not a rival just because it appears.
 

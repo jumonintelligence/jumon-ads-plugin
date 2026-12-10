@@ -2,7 +2,7 @@
 name: microsoft-negatives-sync
 description: "Finds Google Ads negatives that are missing in Microsoft Advertising and drafts the adds. Use when the user asks 'sync negatives to Microsoft', 'Google negatives missing in Bing', 'Microsoft negative keywords', 'copy our negatives to Microsoft', or 'which excludes did not make it to Microsoft'. For building or cleaning the Google list itself, use google-negative-keyword-builder."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Microsoft negatives sync
@@ -27,6 +27,8 @@ Pull the negative text, match type, and the campaign or list it sits on, on both
 If Microsoft negatives are not exposed, mark the sync **Not checked** and, after answering, file one `report_platform_feedback` (`limitation`).
 
 ## How to judge
+
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
 
 Map campaigns by name. A Google campaign with no Microsoft campaign of a clearly matching name is unmapped. Do not stuff its negatives into a random Microsoft campaign. List it under "could not map."
 

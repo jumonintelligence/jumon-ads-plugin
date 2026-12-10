@@ -2,7 +2,7 @@
 name: reddit-performance-check
 description: "Reviews Reddit Ads performance by campaign and ad group, including bids against suggestions. Use when the user asks 'how are my Reddit ads doing', 'Reddit campaign check', 'Reddit bids versus suggested', 'which Reddit campaigns should change', or 'Reddit budget check'. For a cross-platform performance review, use ad-performance-review."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Reddit performance check
@@ -25,6 +25,8 @@ Look for a tool whose summary covers Reddit performance by campaign and ad group
 If suggestions or conversions are not exposed, mark that column **Not checked** and, after answering, file one `report_platform_feedback` (`limitation`).
 
 ## How to judge
+
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
 
 Status is about delivery and the result, not a single CTR.
 

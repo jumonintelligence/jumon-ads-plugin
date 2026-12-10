@@ -2,7 +2,7 @@
 name: google-negative-keyword-builder
 description: "Builds a safe Google Ads negative keyword list that will not block converting traffic. Use when the user asks 'build my negative keywords', 'what should I exclude in Google Ads', 'shared negative list', 'these queries are wasting money', or 'check my negatives for conflicts'. For sorting queries into keep, review, or exclude first, use google-search-term-miner."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Google negative keyword builder
@@ -27,6 +27,8 @@ Pull the query or theme, where a negative already exists, and any conflict the a
 If the conflict check is not exposed, mark conflicts **Not checked**, say you cannot prove the list is safe, and, after answering, file one `report_platform_feedback` (`limitation`).
 
 ## How to judge
+
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
 
 Choose match type on purpose. Rule of thumb: exact for a single junk query, phrase for a recurring irrelevant theme, broad only when every query containing that token is waste. Label it as a rule of thumb. A broad negative is the one most likely to block a converter.
 

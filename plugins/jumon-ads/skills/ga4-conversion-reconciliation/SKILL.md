@@ -2,7 +2,7 @@
 name: ga4-conversion-reconciliation
 description: "Compares platform-reported conversions with GA4 key events by source, medium, and campaign. Use when the user asks 'GA4 versus Google Ads conversions', 'why do platform conversions not match GA4', 'reconcile key events', 'paid conversions versus analytics', or 'which campaigns are missing in GA4'. For clicks versus sessions on landing pages, use ga4-landing-page-check."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # GA4 conversion reconciliation
@@ -27,6 +27,8 @@ Match on campaign name where that is all both sides share. Say when names do not
 If a platform cannot break conversions out by campaign, compare at account level and mark the campaign cut **Not checked**. After answering, file one `report_platform_feedback` (`limitation`).
 
 ## How to judge
+
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
 
 A gap is normal when you can name the definition difference: attribution window, view-through counted on the platform and not in GA4, consent mode dropping analytics hits, or a key event that is not the same action as the platform conversion.
 

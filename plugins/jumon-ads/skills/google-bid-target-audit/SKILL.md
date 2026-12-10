@@ -2,7 +2,7 @@
 name: google-bid-target-audit
 description: "Checks whether Google Ads tCPA and tROAS targets match what the account actually does. Use when the user asks 'is my target CPA realistic', 'tROAS is too high', 'why is smart bidding not spending', 'audit my bid targets', or 'campaigns stuck in learning'. For whether the conversion action itself is the right one, use google-conversion-setup-check."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Google bid target audit
@@ -27,6 +27,8 @@ Pull strategy type, target, actual cost per result, conversion volume, and any l
 If targets or actuals are missing, mark that campaign **Not checked** and, after answering, file one `report_platform_feedback` (`limitation`).
 
 ## How to judge
+
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
 
 A target far from the actual either starves delivery or lets spend run past the real result.
 
