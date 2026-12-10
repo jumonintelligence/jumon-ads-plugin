@@ -28,6 +28,8 @@ If no tool exposes Performance Max search terms, mark the check **Not checked**,
 
 ## How to judge
 
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
+
 Brand cannibalization: PMax spending on the brand while a Search brand campaign exists. That is overlap, not extra demand, unless the user wants PMax to cover brand.
 
 Irrelevant themes: categories that cannot lead to the offer. Size them in cost.

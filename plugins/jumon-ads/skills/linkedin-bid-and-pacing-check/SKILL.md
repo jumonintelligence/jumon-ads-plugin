@@ -14,7 +14,7 @@ Jumon's platforms and tools change over time. Discover what exists live. Never a
 ## Before starting
 
 1. Call `explore_platform` with no arguments. If LinkedIn is not connected, give the `connect_url` and stop.
-2. Confirm the ad account. Default to active campaigns and say so.
+2. Confirm the ad account. If the user named no account and several have spend, ask which one. When running unattended, pick the account with the most spend in the window and say so. Default to active campaigns and say so. Judge against the ICP of the advertiser whose account it is, not the user's own business, and say which ICP you used.
 3. State the date window before pulling spend. If the user did not give one, say the range you will use. Do not silently default.
 4. Ask at most two questions: the result they pay for (leads, pipeline, traffic) and any efficiency target they will not cross. If they skip, judge delivery first and label any efficiency target as not provided.
 
@@ -25,6 +25,8 @@ Look for a tool whose summary covers budget pacing (spend versus expected, by ca
 If suggested bid or pacing is not exposed, mark that check **Not checked** and, after answering, file one `report_platform_feedback` (`limitation`).
 
 ## How to judge
+
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
 
 Read delivery before the pacing label. These are the same reading rules as `ad-performance-review`:
 
@@ -52,7 +54,7 @@ This skill never calls `execute_write_tool` or `execute_write_batch`. The change
 
 ## Running unattended
 
-When this runs as a Claude scheduled task, ask no questions. State the assumed window and accounts at the top. Keep the output to campaigns that need a person today.
+When this runs as a Claude scheduled task, ask no questions. If the user named no account, use the one with the most spend in the window and say so. State the assumed window and that account at the top. Keep the output to campaigns that need a person today.
 
 ## Common mistakes
 

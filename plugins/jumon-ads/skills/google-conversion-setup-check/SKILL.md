@@ -28,6 +28,8 @@ If primary versus secondary is not exposed, mark that check **Not checked** and,
 
 ## How to judge
 
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
+
 Too many primary actions means smart bidding is chasing a blend. Recommend one primary, or a small set that all mean the same business result. Everything else becomes secondary.
 
 Micro-conversions counted as primary (page views, add-to-cart, scroll, direction clicks) pull spend toward cheap actions. Flag them when the user said the goal is a lead, a purchase, or a qualified opportunity.

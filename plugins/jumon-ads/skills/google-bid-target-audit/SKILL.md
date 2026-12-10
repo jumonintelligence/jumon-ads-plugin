@@ -28,6 +28,8 @@ If targets or actuals are missing, mark that campaign **Not checked** and, after
 
 ## How to judge
 
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
+
 A target far from the actual either starves delivery or lets spend run past the real result.
 
 Rule of thumb, scaled to volume: a tCPA meaningfully below recent actual CPA, or a tROAS meaningfully above recent actual ROAS, often throttles. The reverse often overspends. Say that the gap is a rule of thumb, not a Jumon limit. A campaign with a handful of conversions cannot support a tight target. Say the volume is too thin for smart bidding instead of inventing a precise target.

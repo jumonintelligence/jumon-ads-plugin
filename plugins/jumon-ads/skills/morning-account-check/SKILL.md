@@ -34,6 +34,8 @@ If a platform has no portfolio tool, fall back to its single-account reporting t
 
 ## How to judge
 
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
+
 Compare yesterday with the daily average of the seven days before yesterday, for spend and for cost per result, per account. Do not put yesterday inside that average.
 
 Flag, in this order: zero delivery on something that was spending, a spend spike, a cost-per-result spike, and rejected or disapproved ads. A quiet day that matches this account's own recent same weekday is not zero delivery and is not a spike. A weekend judged against weekdays is that case. A quiet account that was already quiet is not an incident.

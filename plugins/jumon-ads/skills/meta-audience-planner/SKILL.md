@@ -26,6 +26,8 @@ If size estimates are not exposed, still draft the audience logic and mark size 
 
 ## How to judge
 
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
+
 A useful draft names the source, the window (for site or engagement audiences), the country, and what it excludes (recent purchasers, existing customers) when the user is prospecting.
 
 Lookalikes: start from the seed that best matches a paying customer, not from the largest pixel. Rule of thumb, labelled as such: a smaller lookalike percent is tighter and a larger one is reach. Recommend one tightness for a test, not every percent. If the seed is thin, say the lookalike will be weak instead of dressing it up.

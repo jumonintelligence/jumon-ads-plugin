@@ -43,6 +43,8 @@ Reading a portfolio response:
 
 ## Synthesizing a cross-platform review
 
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
+
 A good review is not one dump per platform. Structure the answer as:
 
 1. **Headline** — total spend across connected platforms for the period, and whether it's broadly on pace, over, or under.

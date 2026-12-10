@@ -26,6 +26,8 @@ If the tool cannot split by day or week, say the verdict is based on the whole w
 
 ## How to judge
 
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
+
 Judge each ad against itself.
 
 Rule of thumb, scaled to this account's volume:

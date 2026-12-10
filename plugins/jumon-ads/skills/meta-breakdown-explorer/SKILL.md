@@ -26,6 +26,8 @@ Pull spend, results, and cost per result per segment. If a breakdown is not offe
 
 ## How to judge
 
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
+
 Separate a real difference from a small sample. Rule of thumb, scaled to this account: a segment needs enough spend to have bought at least a couple of the account's typical results before you cut it, and a scale candidate needs both a better cost per result and enough volume that one conversion did not create the rate. Label that bar as a rule of thumb.
 
 Do not add breakdown rows into a second account total. A person sits in one age and one gender, but placement and platform overlap. Summing them double counts.

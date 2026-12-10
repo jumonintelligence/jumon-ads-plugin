@@ -28,6 +28,8 @@ If landing-page clicks are not exposed on a platform, mark that platform's click
 
 ## How to judge
 
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
+
 Click-to-session loss: many ad clicks and far fewer GA4 sessions on the same page. Likely causes to name, not to assert as fact: tagging missing on that URL, a redirect that drops the click id, a consent banner that blocks the tag, or the dates not being the same wall-clock day. Pick the likely cause from the evidence (one page versus every page, one platform versus all).
 
 Low engagement: sessions arrive but engagement is poor versus the property's other paid pages. That is the page or the message match, not the tag.

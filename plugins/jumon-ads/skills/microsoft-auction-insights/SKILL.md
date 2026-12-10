@@ -26,6 +26,8 @@ Pull the same metrics for the comparison period, or whatever comparison the tool
 
 ## How to judge
 
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
+
 Read impression share together with overlap and outranking. A competitor with high overlap and high outranking share is actually beating you on the same auctions. A name with tiny overlap is not a rival just because it appears.
 
 Top of page rate falling while impression share holds means you are still entering auctions and losing the top slot. That is a different problem from disappearing from the auction.

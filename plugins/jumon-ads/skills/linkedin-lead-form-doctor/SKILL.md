@@ -14,7 +14,7 @@ Jumon's platforms and tools change over time. Discover what exists live. Never a
 ## Before starting
 
 1. Call `explore_platform` with no arguments. If LinkedIn is not connected, give the `connect_url` and stop.
-2. Confirm the ad account and which forms or campaigns are in scope. If they did not name one, review forms attached to active lead campaigns and say so.
+2. Confirm the ad account and which forms or campaigns are in scope. If the user named no account and several have spend, ask which one. When running unattended, pick the account with the most spend in the window and say so. If they did not name a form, review forms attached to active lead campaigns and say so. Judge against the ICP of the advertiser whose account it is, not the user's own business, and say which ICP you used.
 3. State the date window for opens and leads. If the user did not give one, say the range you will use. Do not silently default.
 4. Ask at most two questions: what a qualified lead looks like, and which hidden fields the CRM needs. If they skip, infer from the current questions and label it as inferred.
 
@@ -28,6 +28,8 @@ If responses or opens are not exposed, mark that check **Not checked** and, afte
 
 ## How to judge
 
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
+
 Judge friction, not taste. Rule of thumb, scaled to the offer: a high-commitment offer can carry more custom questions; a light offer should not. A form that asks several qualifying questions on top of contact fields is high friction unless the user asked for that gate. Label the bar as a rule of thumb.
 
 Check prefill. Questions that repeat data LinkedIn can already prefill add drop-off without adding qualification.
@@ -37,6 +39,8 @@ Compare open-to-submit with the account's other forms in the same window. A form
 Read the sample for junk: titles or companies that miss the ICP, empty qualifying answers, or the same weak pattern repeating. A few odd leads are not a verdict.
 
 Flag missing hidden fields when the user needs CRM attribution (campaign, creative, or offer) and the form has none.
+
+**How far to read.** Rank by spend. Go deep enough to cover most of the spend. Show the top rows in the table, and state how many rows you did not review.
 
 ## Output
 

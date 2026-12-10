@@ -26,6 +26,8 @@ If suggestions or conversions are not exposed, mark that column **Not checked** 
 
 ## How to judge
 
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
+
 Status is about delivery and the result, not a single CTR.
 
 - Spending with conversions at a cost they can live with: hold, unless the bid is far above the suggestion and the extra is not buying results.

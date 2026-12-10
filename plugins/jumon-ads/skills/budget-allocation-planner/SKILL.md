@@ -30,6 +30,8 @@ If a trend or a budget is missing, mark that row **Not checked** and, after answ
 
 ## How to judge
 
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
+
 Prefer marginal return over the average. A campaign with a great average CPA that cannot spend more is not where the next dollar goes. A campaign with a worse average that is limited by budget and still converting can be.
 
 Take money from spend that is above the waste bar in `wasted-spend-finder`, from campaigns that cannot deliver, and from campaigns whose recent cost per result has worsened against their own prior window. Do not strip a campaign that is still ramping.

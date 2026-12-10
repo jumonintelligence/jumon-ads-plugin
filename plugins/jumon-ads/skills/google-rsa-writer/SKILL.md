@@ -28,6 +28,8 @@ If asset labels are not exposed, write from keywords and the landing page and ma
 
 ## How to judge
 
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
+
 Cover four jobs across the asset set: benefit, proof, offer, and call to action. Do not write fifteen headlines that all say the same benefit.
 
 Use keywords in some headlines so the ad can stay relevant. Do not stuff every keyword into every line.

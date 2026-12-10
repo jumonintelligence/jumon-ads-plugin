@@ -26,6 +26,8 @@ If recommendations are not exposed, mark the triage **Not checked** and, after a
 
 ## How to judge
 
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
+
 Many recommendations exist to raise spend. Grade each one:
 
 - **Accept** — it matches the goal, and recent results support it (a budget limit on a campaign that is converting at a cost they accept, a broken setting, a negative or conflict that is clearly wrong).

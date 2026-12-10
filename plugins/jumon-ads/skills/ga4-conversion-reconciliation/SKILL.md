@@ -28,6 +28,8 @@ If a platform cannot break conversions out by campaign, compare at account level
 
 ## How to judge
 
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
+
 A gap is normal when you can name the definition difference: attribution window, view-through counted on the platform and not in GA4, consent mode dropping analytics hits, or a key event that is not the same action as the platform conversion.
 
 A gap is a tracking problem when one side is near zero and the other is not, for a campaign that clearly spent; when a source that should appear in GA4 is missing; or when the ratio is wild on one campaign and ordinary on the rest. Say "likely tracking" only in those cases.

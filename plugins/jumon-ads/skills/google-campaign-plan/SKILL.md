@@ -26,6 +26,8 @@ Also look for existing campaigns that already cover the same themes, so the plan
 
 ## How to judge
 
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
+
 Group keywords into themes a person would understand. One ad group, one theme. Do not dump every idea into a single ad group.
 
 Match types: exact and phrase for themes you can name tightly; do not open a new campaign on broad match alone unless the user asked for reach and you have starter negatives.

@@ -28,6 +28,8 @@ If change history is not exposed on a platform, mark **what we changed** as **No
 
 ## How to judge
 
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
+
 Explain each material change in plain language and attach the result you can actually see. "We paused the prospecting campaign on the 4th" is useful. "We optimized" is not.
 
 No jargon the client did not ask for, and no blame at the client or at a previous manager. If a change did not help, say what the numbers did.

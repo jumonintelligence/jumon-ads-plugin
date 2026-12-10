@@ -28,6 +28,8 @@ If Microsoft negatives are not exposed, mark the sync **Not checked** and, after
 
 ## How to judge
 
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
+
 Map campaigns by name. A Google campaign with no Microsoft campaign of a clearly matching name is unmapped. Do not stuff its negatives into a random Microsoft campaign. List it under "could not map."
 
 Shared lists map to shared lists when the names match. Otherwise propose a destination and mark it as a proposal, not a fact.

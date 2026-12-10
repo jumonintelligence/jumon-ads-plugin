@@ -28,6 +28,8 @@ If cost or conversions are not on the search-term result, mark that column **Not
 
 ## How to judge
 
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
+
 - **Keep** — the query converted, or it is clearly on-intent with enough volume to judge and it is not already covered by a tight keyword. Promote converting queries that have no keyword. Pick a match type from the query's specificity: a precise query can be exact or phrase; do not default everything to broad.
 - **Exclude** — the query is irrelevant, or it is wasteful. Rule of thumb, scaled to this account: spend above about twice the account's average cost per conversion, with zero conversions, after you have allowed for conversion lag. Say that the multiple is a rule of thumb. Never mark a brand term for exclusion unless the user asked to.
 - **Review** — low volume, ambiguous intent, or too new to judge. Leave these in review. Do not force them into a negative.

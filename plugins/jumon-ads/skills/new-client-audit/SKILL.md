@@ -35,6 +35,8 @@ Load schemas with `explore_platform` and `tool_names`, then read through `execut
 
 ## How to judge
 
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
+
 Run the judgment in those skills. Do not soften a high-severity setup finding because the account is new.
 
 Merge. The same issue on two platforms (no real conversion, bids that cannot deliver, disapproved ads) is one fix with two homes, not two essays.

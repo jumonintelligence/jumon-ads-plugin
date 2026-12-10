@@ -28,6 +28,8 @@ If delivery errors or dataset quality are not exposed, mark that part **Not chec
 
 ## How to judge
 
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
+
 Rank issues that stop spend or blind measurement above score cosmetics.
 
 Delivery errors and disapprovals on ads that should be live outrank an opportunity suggestion to try a new placement. A dataset that is not receiving events, or a quality signal the tool marks as poor, outranks a creative suggestion.

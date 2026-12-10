@@ -15,7 +15,7 @@ Read `references/linkedin-playbook.md` before writing findings. It holds the rea
 
 1. Call `explore_platform` with no arguments. If LinkedIn is not connected, give the user the `connect_url` and stop.
 2. Call `explore_platform` with `platform: "linkedin"` to see which tools exist today. Never assume tool names from memory. Batch-load the schemas you need with `tool_names` in one call.
-3. Confirm scope: which ad account(s), active campaigns only or paused too (default: active, and say so), and whether this is a **full audit** or a **pre-launch check** of specific campaigns.
+3. Confirm scope: which ad account, active campaigns only or paused too (default: active, and say so), and whether this is a **full audit** or a **pre-launch check** of specific campaigns. If the user named no account and several have spend, ask which one. When running unattended, pick the account with the most spend in the window and say so. Judge against the ICP of the advertiser whose account it is, not the user's own business, and say which ICP you used.
 4. Ask up to three business questions if you don't already know the answers. They change the verdicts:
    - **Deal size (ACV)** of what they sell. Drives audience size and funnel depth checks.
    - **What they offer** behind the ads (demo, guide, report, trial, incentive).
@@ -35,6 +35,8 @@ Also look for tools whose summaries cover **audience size** (forecast for a targ
 Add a closed 30-day performance window (state it) for: spend, impressions, reach, frequency, CTR, landing page clicks, form opens, leads, video completions, and average dwell time. Use it to size findings in dollars and to catch saturation, not to write a performance review.
 
 If a field isn't exposed by any tool, mark that check **Not checked (data unavailable)**, never Passed. After answering, file one `report_platform_feedback` (`limitation`) listing the missing fields.
+
+When the campaign or creative list is long, rank by spend, go deep enough to cover most of the spend, show the top rows in the table, and state how many rows you did not review.
 
 ## The checks
 

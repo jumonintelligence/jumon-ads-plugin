@@ -28,6 +28,8 @@ If the conflict check is not exposed, mark conflicts **Not checked**, say you ca
 
 ## How to judge
 
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
+
 Choose match type on purpose. Rule of thumb: exact for a single junk query, phrase for a recurring irrelevant theme, broad only when every query containing that token is waste. Label it as a rule of thumb. A broad negative is the one most likely to block a converter.
 
 Put a negative on a shared list when the theme is wasteful in every campaign. Keep it on one campaign when another campaign should still buy that query.

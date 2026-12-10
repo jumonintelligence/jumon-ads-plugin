@@ -14,7 +14,7 @@ Jumon's platforms and tools change over time. Discover what exists live. Never a
 ## Before starting
 
 1. Call `explore_platform` with no arguments. If no ad platform is connected, give the `connect_url` and stop. Skip a disconnected platform after giving its `connect_url`.
-2. Confirm the accounts. Default to the accounts the user can measure and say so.
+2. Confirm the account. If the user named no account and several have spend, ask which one. When running unattended, pick the account with the most spend in the window and say so. Judge against the ICP of the advertiser whose account it is, not the user's own business, and say which ICP you used.
 3. State the date window. If the user did not give one, say the range you will use. Do not silently default. Prefer a closed multi-day window so conversion lag is not the whole story. Name the lag you are allowing for.
 4. Ask at most two questions: which result counts as "something came back," and any brand or prospecting spend they do not consider waste. If they skip, use the account's primary conversions and label that as inferred.
 
@@ -28,6 +28,8 @@ If a platform only exposes campaign totals, say the waste list there is campaign
 
 ## How to judge
 
+**If there is no delivery.** When the account or the window has no spend and no impressions, say so in one line and list what you checked. Skip verdict tables and segment rankings. Never fill a fixed-count list, such as a top three to five or a top ten, with invented items.
+
 Scale the bar to each account. Rule of thumb: spend above about twice that account's average cost per conversion, with zero of the result you are counting, after the lag window you stated. Label the multiple as a rule of thumb. A line under that bar with zero conversions is a watch item, not waste.
 
 Brand and awareness spend is not waste just because it has no direct conversions. Hold it out when the user said so, or label it separately when you inferred the goal.
@@ -37,6 +39,8 @@ A placement, query, or audience with zero conversions and serious spend outranks
 These views nest. A query, placement, audience, or creative sits inside a campaign, and the same dollars can show up in more than one view. Count each dollar once, at the finest row that clears the waste bar. Leave the parent row out of the total and out of the ranked table once a finer row already accounts for that spend. A parent stays only for the remainder the finer rows do not explain.
 
 Do not call skipped or unmeasured accounts waste.
+
+**How far to read.** Rank by spend. Go deep enough to cover most of the spend. Show the top rows in the table, and state how many rows you did not review.
 
 ## Output
 
@@ -52,7 +56,7 @@ This skill never calls `execute_write_tool` or `execute_write_batch`. Fixes are 
 
 ## Running unattended
 
-When this runs as a Claude scheduled task, ask no questions. State the assumed window, lag, and accounts at the top. Keep the output to lines that clear the waste bar.
+When this runs as a Claude scheduled task, ask no questions. If the user named no account, use the one with the most spend in the window and say so. State the assumed window, lag, and that account at the top. Keep the output to lines that clear the waste bar.
 
 ## Common mistakes
 
