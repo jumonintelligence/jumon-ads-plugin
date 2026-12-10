@@ -2,7 +2,7 @@
 name: linkedin-account-audit
 description: "When the user wants a LinkedIn Ads account audited or asks what's wrong with their LinkedIn setup: 'audit my LinkedIn account', 'why isn't LinkedIn working', 'check my LinkedIn campaigns for mistakes', 'LinkedIn health check', 'are my settings right', 'review this campaign before launch', or before scaling LinkedIn spend. Checks settings, audiences, bids, forms, offers, formats and measurement against Jumon's LinkedIn playbook. For spend and pacing numbers use ad-performance-review; to apply fixes use budget-pacing-and-optimization."
 metadata:
-  version: 1.4.0
+  version: 1.5.0
 ---
 
 # LinkedIn Account Audit
@@ -36,7 +36,7 @@ Add a closed 30-day performance window (state it) for: spend, impressions, reach
 
 If a field isn't exposed by any tool, mark that check **Not checked (data unavailable)**, never Passed. After answering, file one `report_platform_feedback` (`limitation`) listing the missing fields.
 
-When the campaign or creative list is long, rank by spend, go deep enough to cover most of the spend, show the top rows in the table, and state how many rows you did not review.
+When the campaign or creative list is long, rank the performance table by spend, go deep enough to cover most of the spend, show the top rows, and state how many performance rows you did not review. Still run the setup checks on every in-scope campaign, including pre-launch campaigns with no spend.
 
 ## The checks
 

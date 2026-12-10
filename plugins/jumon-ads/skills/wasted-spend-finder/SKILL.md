@@ -2,7 +2,7 @@
 name: wasted-spend-finder
 description: "Finds money that bought no result, across every connected ad platform. Use when the user asks 'where are we wasting spend', 'zero conversion spend', 'what should we cut', 'spend with no return', or 'find the waste'. For one platform's own check, use that platform's skill, such as google-search-term-miner, linkedin-icp-click-check, or meta-breakdown-explorer."
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Wasted spend finder
@@ -20,7 +20,7 @@ Jumon's platforms and tools change over time. Discover what exists live. Never a
 
 ## What to pull
 
-On each connected platform, pull every granular spend-and-conversions view the tools expose: search terms, placements, audiences, creatives, and campaigns. A search-term report does not cover placements, audiences, creatives, or other campaign types. Do not stop after the first view that exists. When the user asked for more than one account, start from a portfolio tool to see which accounts have spend, then pull those views only for accounts that matter.
+Pull the granular spend-and-conversions views for the account confirmed above: search terms, placements, audiences, creatives, and campaigns, on the platforms that account uses. A search-term report does not cover placements, audiences, creatives, or other campaign types. Do not stop after the first view that exists. Do not pull other accounts. When the user asked for more than one account, start from a portfolio tool to see which of those accounts have spend, then pull those views only for the accounts that matter.
 
 Load schemas with `explore_platform` and `tool_names`, then read through `execute_read_tool`. Respect `pending_account_ids`, `skipped`, and `mixed_currency`. Do not sum across currencies.
 
@@ -40,7 +40,7 @@ Brand and awareness spend is not waste just because it has no direct conversions
 
 A placement, query, or audience with zero conversions and serious spend outranks a campaign that is merely inefficient. Inefficient-but-converting spend is not this list. Point that at `budget-allocation-planner`.
 
-These views nest. A query, placement, audience, or creative sits inside a campaign, and the same dollars can show up in more than one view. Count each dollar once, at the finest row that clears the waste bar. Leave the parent row out of the total and out of the ranked table once a finer row already accounts for that spend. A parent stays only for the remainder the finer rows do not explain.
+These views nest. A query, placement, audience, or creative sits inside a campaign, and the same dollars can show up in more than one view. Count each dollar once, at the finest row that clears the waste bar. When the bar cannot be set, count each dollar once at the finest row with zero results instead. Leave the parent row out of the total and out of the ranked table once a finer row already accounts for that spend. A parent stays only for the remainder the finer rows do not explain.
 
 Do not call skipped or unmeasured accounts waste.
 
@@ -60,7 +60,7 @@ This skill never calls `execute_write_tool` or `execute_write_batch`. Fixes are 
 
 ## Running unattended
 
-When this runs as a Claude scheduled task, ask no questions. If the user named no account, use the one with the most spend in the window and say so. State the assumed window, lag, and that account at the top. Keep the output to lines that clear the waste bar.
+When this runs as a Claude scheduled task, ask no questions. If the user named no account, use the one with the most spend in the window and say so. State the assumed window, lag, and that account at the top. Keep the output to lines that clear the waste bar. When the bar cannot be set, keep the output to the highest zero-result spend and say the bar could not be set.
 
 ## Common mistakes
 

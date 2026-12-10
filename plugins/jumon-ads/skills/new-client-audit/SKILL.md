@@ -2,12 +2,12 @@
 name: new-client-audit
 description: "Runs a first-week audit across a new client's connected ad accounts and merges it into one plan. Use when the user asks 'audit this new client', 'first week on the account', 'what is wrong with this new account', 'onboarding audit', or 'where do we start with this client'. For a single LinkedIn account, use linkedin-account-audit."
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # New client audit
 
-Produce one onboarding plan for a new client's accounts: the ten fixes that matter, then the detail by platform. This is for an agency or in-house paid media manager in the first week. It uses the other skills in this pack. It does not replace them.
+Produce one onboarding plan for a new client's accounts: the fixes that matter, then the detail by platform. When every account has no spend, the plan is a setup checklist, not a ranked top 10. This is for an agency or in-house paid media manager in the first week. It uses the other skills in this pack. It does not replace them.
 
 Jumon's platforms and tools change over time. Discover what exists live. Never assume a tool name from memory.
 
@@ -53,7 +53,7 @@ When every account has no spend, do not write a ranked top 10. The output is a s
 
 When there is delivery, lead with the top fixes in a few sentences, and the spend sitting on the worst ones. Then **top 10 fixes**, ranked: fix, platform and account, impact, effort, and whether it is a draft change or a client task.
 
-Then a short appendix per platform: what you checked, what you did not, and findings that did not make the top 10.
+Then a short appendix per platform: what you checked and what you did not. When there is delivery, also list findings that did not make the top 10. When there is no spend, the appendix is that checklist and those gaps, with no ranked list.
 
 ## Draft, don't write
 
