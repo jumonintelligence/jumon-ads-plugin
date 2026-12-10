@@ -2,7 +2,7 @@
 name: client-report-writer
 description: "Turns a month of ad changes and results into a client-ready report. Use when the user asks 'write the monthly client report', 'what do I tell the client', 'report on what we changed', 'performance versus last month for the client', or 'client update on the ads'. For a working performance review that is not client-ready prose, use ad-performance-review."
 metadata:
-  version: 1.1.0
+  version: 1.0.0
 ---
 
 # Client report writer

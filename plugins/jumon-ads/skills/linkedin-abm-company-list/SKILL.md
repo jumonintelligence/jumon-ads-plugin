@@ -2,7 +2,7 @@
 name: linkedin-abm-company-list
 description: "Turns LinkedIn ad engagement into a ranked ABM company list a sales team can work. Use when the user asks 'which companies engaged with our ads', 'build an ABM list from LinkedIn', 'net-new companies from our ads', 'who should sales call from LinkedIn', or 'company list from ad engagement'. For who clicked versus the stated ICP by title, seniority, or industry, use linkedin-icp-click-check."
 metadata:
-  version: 1.1.0
+  version: 1.0.0
 ---
 
 # LinkedIn ABM company list

@@ -2,7 +2,7 @@
 name: morning-account-check
 description: "Finds what broke since yesterday across every connected ad account. Use when the user asks 'what needs me this morning', 'what broke overnight', 'daily account check', 'any disapprovals today', or 'which accounts stopped spending'. For a performance and pacing review of a longer period, use ad-performance-review."
 metadata:
-  version: 1.1.0
+  version: 1.0.0
 ---
 
 # Morning account check
@@ -19,7 +19,7 @@ Jumon's platforms and tools change over time. Discover what exists live. Never a
 
 ## What to pull
 
-On each connected platform, look for a portfolio tool whose summary covers many ad accounts, or many analytics properties, in one call. Use it once. Do not loop a single-account report across the book. A platform that has that tool and has no disapproval or rejection tool is still checked. Do not mark it **Not checked**, and do not file feedback, because the disapproval tool is absent.
+On each connected platform, look for a portfolio tool whose summary covers many ad accounts, or many analytics properties, in one call. Use it once. Do not loop a single-account report across a large book of accounts. A platform that has that tool and has no disapproval or rejection tool is still checked. Do not mark it **Not checked**, and do not file feedback, because the disapproval tool is absent.
 
 Read portfolio results the way `ad-performance-review` does:
 
@@ -30,7 +30,7 @@ Read portfolio results the way `ad-performance-review` does:
 
 Also look for tools whose summaries cover delivery errors, disapprovals, or rejected ads. Load schemas with `explore_platform` and `tool_names`, then read through `execute_read_tool`.
 
-If a platform has no portfolio tool, mark that platform **Not checked** for the fleet view, say so, and file one `report_platform_feedback` (`limitation`) after answering. Do not fake the morning list by calling every account until the run dies.
+If a platform has no portfolio tool, fall back to its single-account reporting tool when the user has only a handful of accounts on that platform. Mark that platform **Not checked** only when there are too many accounts to cover one by one, and say how many were skipped. Do not loop a single-account report across a large book of accounts. In an interactive run, file `report_platform_feedback` (`limitation`) for a missing portfolio tool at most once. Do not file it on an unattended run.
 
 ## How to judge
 
@@ -56,7 +56,7 @@ This skill never calls `execute_write_tool` or `execute_write_batch`. Next steps
 
 ## Running unattended
 
-When this runs as a Claude scheduled task, ask no questions. State the assumed window and accounts at the top. Keep the output to **Needs you today**. Put **All clear** on one line.
+When this runs as a Claude scheduled task, ask no questions. State the assumed window and accounts at the top. Keep the output to **Needs you today**. Put **All clear** on one line. Do not file `report_platform_feedback` for a missing portfolio tool.
 
 ## Common mistakes
 

@@ -27,6 +27,8 @@ Discover tools per connected platform, then follow the matching skill's checks r
 - Google bid targets: `google-bid-target-audit`
 - Meta delivery, opportunity, and measurement health: `meta-account-health`
 - Microsoft recommendations that would raise spend: `microsoft-recommendations-triage`, only to note what the platform is pushing
+- Reddit performance and bids: `reddit-performance-check`
+- GA4 measurement: `ga4-conversion-reconciliation`, and `ga4-landing-page-check` when landing pages matter
 - A cross-account exception pass: `morning-account-check`, for anything already broken
 
 Load schemas with `explore_platform` and `tool_names`, then read through `execute_read_tool`. If a platform has no matching skill, pull campaign status, spend, and the main result, and mark the deeper checks **Not checked**. File one `report_platform_feedback` (`limitation`) after answering if a field you needed was missing.
@@ -68,4 +70,7 @@ This skill never calls `execute_write_tool` or `execute_write_batch`. Fixes that
 - **linkedin-account-audit** — the LinkedIn setup audit when the client is LinkedIn only.
 - **google-conversion-setup-check** — primary conversions before any bid target.
 - **meta-account-health** — Meta delivery and measurement.
+- **reddit-performance-check** — Reddit performance and bids.
+- **ga4-conversion-reconciliation** — GA4 measurement against the ad platforms.
+- **ga4-landing-page-check** — landing pages when those matter.
 - **ad-performance-review** — a results review after the setup fixes, not instead of them.

@@ -2,7 +2,7 @@
 name: wasted-spend-finder
 description: "Finds money that bought no result, across every connected ad platform. Use when the user asks 'where are we wasting spend', 'zero conversion spend', 'what should we cut', 'spend with no return', or 'find the waste'. For one platform's own check, use that platform's skill, such as google-search-term-miner, linkedin-icp-click-check, or meta-breakdown-explorer."
 metadata:
-  version: 1.2.0
+  version: 1.0.0
 ---
 
 # Wasted spend finder
