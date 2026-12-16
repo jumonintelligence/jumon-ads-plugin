@@ -12,7 +12,7 @@ Ad accounts are connected separately, in the Jumon app, through each platform's 
 
 A person approves every write before it goes live. Write tools wait for that approval in Always Ask mode, and a successful write is recorded in the change log. Scheduled automations are read-only. They can send briefs and alerts. They never change live ads.
 
-Meta Ads is read-only for now. Google Analytics access is read-only.
+Meta Ads writes wait for approval like every other platform. Google Analytics access is read-only.
 
 ## Data
 
