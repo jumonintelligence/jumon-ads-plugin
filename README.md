@@ -24,7 +24,7 @@ Connect your ad accounts at [jumonintelligence.com](https://jumonintelligence.co
 
 ## Other clients
 
-The server is `https://mcp.jumonintelligence.com/mcp`. It uses streamable HTTP. Sign in when the client asks. A person approves every write. Meta Ads is read-only for now.
+The server is `https://mcp.jumonintelligence.com/mcp`. It uses streamable HTTP. Sign in when the client asks. A person approves every write, including on Meta Ads.
 
 - **Claude.** Add Jumon from the [Claude directory](https://claude.ai/directory/jumon-intelligence) and sign in. Walkthrough: [Connect Claude to Google Ads](https://jumonintelligence.com/guides/connect-claude-to-google-ads?utm_source=github&utm_medium=readme).
 - **ChatGPT.** On the web, open Plugins and click +. Choose Add custom MCP server. Enter a name and `https://mcp.jumonintelligence.com/mcp`. Choose OAuth, accept the risk warning, and create the plugin. Business, Enterprise, and Edu get full read and write. On Business, only workspace admins and owners can add it. Pro is read-only. Walkthrough: [Connect ChatGPT to Google Ads](https://jumonintelligence.com/guides/connect-chatgpt-to-google-ads?utm_source=github&utm_medium=readme).
@@ -106,11 +106,11 @@ Jumon chat uses the same accounts.
 
 ## Platforms
 
-Jumon connects to LinkedIn Ads, Google Ads, Meta, Microsoft Advertising, Reddit Ads, and Google Analytics 4. New platforms are added over time. Meta Ads is read-only for now. Google Analytics 4 is a read-only reporting connection. On LinkedIn, Google Ads, Microsoft Advertising, and Reddit, a write waits for your approval. Ask Claude "which ad platforms can you connect to?" for the live list.
+Meta Ads supports read and write. Google Analytics 4 is a read-only reporting connection. On Meta, LinkedIn, Google Ads, Microsoft Advertising, and Reddit, a write waits for your approval.
 
 ## Example prompts
 
-A write waits for your approval. Meta Ads and Google Analytics 4 are read-only. A scheduled report analyzes and notifies. It does not change live ads.
+A write waits for your approval. Google Analytics 4 is read-only. A scheduled report analyzes and notifies. It does not change live ads.
 
 **Google Ads**
 
@@ -145,7 +145,7 @@ A write waits for your approval. Meta Ads and Google Analytics 4 are read-only. 
 **More than one platform**
 
 - "How is spend and pacing across every connected account this month?"
-- "Which accounts are off pace? Leave Meta read-only, and wait for my approval before anything changes."
+- "Which accounts are off pace? Wait for my approval before anything changes."
 
 ## FAQ
 
@@ -163,7 +163,7 @@ No. A person approves every write before it goes live. Writes wait in Always Ask
 
 ### Is Meta Ads supported?
 
-Yes. Jumon can read Facebook and Instagram delivery, creatives, audiences, and pixels. Meta Ads is read-only for now. Guide: [Connect Claude to Meta Ads](https://jumonintelligence.com/guides/connect-claude-to-meta-ads?utm_source=github&utm_medium=readme).
+Yes. Jumon can read Facebook and Instagram delivery, creatives, audiences, and pixels, and make changes such as budgets, bids, pausing, and new paused campaigns, ad sets, and ads. Every Meta write waits for your approval. Guide: [Connect Claude to Meta Ads](https://jumonintelligence.com/guides/connect-claude-to-meta-ads?utm_source=github&utm_medium=readme).
 
 ### Do I need to be an agency?
 
